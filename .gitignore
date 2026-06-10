@@ -1,0 +1,31 @@
+# Built artifacts
+/build
+.gradle
+.externalNativeBuild
+.cxx
+/captures
+
+# IDE files
+.idea
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Local configuration file (contains path to Android SDK)
+local.properties
+
+# Log files
+*.log
+
+# Android App Bundle and APKs
+*.apk
+*.ap_
+*.aab
+
+# Key files
+*.jks
+*.keystore
+
+# Secrets
+secrets.properties
