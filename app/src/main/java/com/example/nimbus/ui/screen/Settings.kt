@@ -39,25 +39,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.MainViewModel
 import com.example.nimbus.R
+import com.example.nimbus.viewModel.DirectoryViewModel
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
 fun SettingPage(onBackClick: () -> Unit) {
-    val viewModel = viewModel<MainViewModel>()
-    val dialogQueue = viewModel.visiblePermissionDialogQueue
+    val viewModel = viewModel<DirectoryViewModel>()
     val listState = rememberLazyListState()
     val context = LocalContext.current
-    val permissionResultLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-        onResult = { perms ->
-            perms.keys.forEach { permission ->
-                viewModel.onPermissionResult(
-                    permission = permission,
-                    isGranted = perms[permission] == true
-                )
-            }
-        }
-    )
+
     val directoryPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
     ) {uri: Uri? ->

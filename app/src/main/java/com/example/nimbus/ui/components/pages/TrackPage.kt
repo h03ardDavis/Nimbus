@@ -23,12 +23,13 @@ import androidx.compose.ui.unit.sp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.MainViewModel
+import com.example.nimbus.viewModel.DirectoryViewModel
 import kotlin.text.startsWith
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TracksPage() {
-    val viewModel = viewModel<MainViewModel>()
+    val viewModel = viewModel<DirectoryViewModel>()
     val context = LocalContext.current
 
     //1. Convert your saved string back into a real Android Uri object safely
