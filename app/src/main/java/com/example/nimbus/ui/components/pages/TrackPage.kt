@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.nimbus.MainViewModel
 import com.example.nimbus.viewModel.DirectoryViewModel
 import kotlin.text.startsWith
 

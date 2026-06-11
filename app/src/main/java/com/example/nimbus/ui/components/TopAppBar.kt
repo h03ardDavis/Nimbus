@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -41,8 +39,11 @@ fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
         actions = {
 
             Spacer(Modifier.width(5.dp))
-            IconButton(
+            IconButtonComponent(
                 onClick = onSettingClick,
+                painter = painterResource(R.drawable.more_vert),
+                contentDescription = "Setting",
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier
                     .size(40.dp)
                 /*.drawBackdrop(
@@ -53,13 +54,7 @@ fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
                         lens(16f.dp.toPx(), 32f.dp.toPx())
                     }
                 )*/
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.more_vert),
-                    contentDescription = "Settings",
-                    tint = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            )
         }, colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary
         )

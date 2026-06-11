@@ -37,7 +37,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.nimbus.MainViewModel
 import com.example.nimbus.R
 import com.example.nimbus.viewModel.DirectoryViewModel
 

@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.nimbus.R
+import com.example.nimbus.ui.components.IconButtonComponent
 import com.example.nimbus.ui.components.TabSelection
 import com.example.nimbus.ui.components.TitleTopAppBar
 import com.example.nimbus.ui.components.pages.TracksPage
@@ -49,24 +50,19 @@ fun MainPage(onSettingClick: () -> Unit) {
             }, floatingActionButton = {
                 if (pagerState.currentPage == 1){
                     FloatingActionButton(onClick = {  }) {
-                        IconButton(
-                            onClick = {},
-                            modifier = Modifier
-                            /*.drawBackdrop(
-                                backdrop = backdrop,
-                                shape = { CircleShape },
-                                effects = {
-                                    blur(4f.dp.toPx())
-                                    lens(16f.dp.toPx(), 1f.dp.toPx())
-                                }
-                            )*/
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.add),
-                                contentDescription = "Add",
-                                tint = MaterialTheme.colorScheme.onPrimary
-                            )
-                        }
+                        Icon(
+                            painter = painterResource(R.drawable.add),
+                            contentDescription = "Add",
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                        /*IconButtonComponent(
+                            onClick = { },
+                            painter = painterResource(R.drawable.add),
+                            contentDescription = "Add",
+                            tint =  MaterialTheme.colorScheme.onPrimary,
+
+
+                        )*/
                     }
                 }
             }
