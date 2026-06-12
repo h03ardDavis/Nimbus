@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -34,10 +32,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.R
+import com.example.nimbus.ui.components.IconButtonComponent
+import com.example.nimbus.ui.theme.NimbusTheme
 import com.example.nimbus.viewModel.DirectoryViewModel
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
@@ -65,68 +66,79 @@ fun SettingPage(onBackClick: () -> Unit) {
     }
 
 
-
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(color = MaterialTheme.colorScheme.primary)) {
-        var checked by remember {mutableStateOf(false)}
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxWidth()
+    NimbusTheme() {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = MaterialTheme.colorScheme.surface)
         ) {
-            item {
-                TopAppBar(
-                    modifier = Modifier/*.offset { IntOffset(-10.dp.roundToPx(), 0.dp.roundToPx()) }
+            var checked by remember { mutableStateOf(false) }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                item {
+                    TopAppBar(
+                        modifier = Modifier/*.offset { IntOffset(-10.dp.roundToPx(), 0.dp.roundToPx()) }
                     Allows offset to be shifted to the left*/,
-                    title = {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            IconButton(
-                                onClick = onBackClick
+                        title = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
+                                IconButtonComponent(
+                                    onClick = onBackClick,
                                     painter = painterResource(R.drawable.back),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    tint = MaterialTheme.colorScheme.onSurface
                                 )
+                                Spacer(
+                                    modifier = Modifier.width(5.dp)
+                                )
+                                Text(text = "Settings", color = MaterialTheme.colorScheme.onSurface)
                             }
-                            Spacer( modifier = Modifier.width(5.dp)
-                            )
-                            Text(text = "Settings", color = MaterialTheme.colorScheme.onPrimary)
-                        }
-                    },colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    )
-                )
-            }
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 10.dp, end = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(text = "Allow Folder Access", fontSize = 20.sp, color = MaterialTheme.colorScheme.onPrimary)
-                    Switch(
-                        checked = checked,
-                        onCheckedChange = {
-                            checked = it
-                            if (checked) {
-                                directoryPickerLauncher.launch(null)
-                            }
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = MaterialTheme.colorScheme.primary,
-                            checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                            uncheckedThumbColor = MaterialTheme.colorScheme.secondary,
-                            uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
+                        }, colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surface
                         )
                     )
+                }
+                item {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 10.dp, end = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Allow Folder Access",
+                            fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Switch(
+                            checked = checked,
+                            onCheckedChange = {
+                                checked = it
+                                if (checked) {
+                                    directoryPickerLauncher.launch(null)
+                                }
+                            },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.primary,
+                                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+                                uncheckedThumbColor = MaterialTheme.colorScheme.secondary,
+                                uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
+                            )
+                        )
 
+                    }
                 }
             }
         }
     }
+}
+
+@Preview
+@Composable
+fun SettingsPreview() {
+    SettingPage {  }
 }
