@@ -33,17 +33,17 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun TabSelection(pagerState: PagerState, tabs: List<String>) {
+fun TabSelection(pagerState: PagerState, tabs: List<String>, modifier: Modifier = Modifier) {
     val coroutineScope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
     LaunchedEffect(pagerState.currentPage) {
         listState.animateScrollToItem(pagerState.currentPage)
     }
-    Box(modifier = Modifier.fillMaxWidth(),contentAlignment = Alignment.Center){
+    Box(modifier = modifier,contentAlignment = Alignment.Center){
         LazyRow(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primary),
+                .background(MaterialTheme.colorScheme.surface),
             state = listState,
             contentPadding = PaddingValues(horizontal = 24.dp),
             horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -56,7 +56,7 @@ fun TabSelection(pagerState: PagerState, tabs: List<String>) {
                     label = "color"
                 )
                 val textColor by animateColorAsState(
-                    targetValue = if (isSelected) MaterialTheme.colorScheme.onPrimary else Color(
+                    targetValue = if (isSelected) MaterialTheme.colorScheme.onSurface else Color(
                         0xFF888888
                     ),
                     label = "color"

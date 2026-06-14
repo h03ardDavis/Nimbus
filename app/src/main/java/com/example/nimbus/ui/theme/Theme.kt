@@ -23,7 +23,7 @@ private val DarkColorScheme = darkColorScheme(
 private val LightColorScheme = lightColorScheme(
     primary = Color.Gray,
     primaryContainer = Color.Gray,
-    secondary = White2,
+    secondary = Color.LightGray,
     //tertiary = Pink40,
     background = Color.White,
 

@@ -73,6 +73,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                 .background(color = MaterialTheme.colorScheme.surface)
         ) {
             var checked by remember { mutableStateOf(false) }
+            //TODO fix issue when app close directory is loss
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth()

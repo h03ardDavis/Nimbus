@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -19,10 +20,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.nimbus.R
@@ -45,8 +48,8 @@ fun MainPage(onSettingClick: () -> Unit) {
             containerColor = Color(0xFF4F5052),
             topBar = {
                 Column(modifier = Modifier.background(MaterialTheme.colorScheme.primary)){
-                    TitleTopAppBar(pagerState.currentPage, onSettingClick)
-                    TabSelection(pagerState = pagerState, tabs = tabs)
+                    TitleTopAppBar(pagerState.currentPage,R.string.app_name, onSettingClick)
+                    TabSelection(pagerState = pagerState, tabs = tabs,Modifier.fillMaxWidth())
                 }
             }, floatingActionButton = {
                 if (pagerState.currentPage == 1){
@@ -72,7 +75,7 @@ fun MainPage(onSettingClick: () -> Unit) {
         ) { innerPadding ->
             Box(
                 modifier = Modifier
-                    .background(MaterialTheme.colorScheme.primary)
+                    .background(MaterialTheme.colorScheme.surface)
                     .padding(innerPadding)
                     .padding(start = 5.dp, end = 5.dp, bottom = 5.dp)
                     .clip(RoundedCornerShape(16.dp))

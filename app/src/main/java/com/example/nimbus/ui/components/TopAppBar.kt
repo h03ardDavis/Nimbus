@@ -1,5 +1,6 @@
 package com.example.nimbus.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -22,7 +23,7 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
-fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
+fun TitleTopAppBar(index: Int, @StringRes title:Int, onSettingClick: () -> Unit){
     val backgroundColor = Color.White
     val backdrop = rememberLayerBackdrop(){
         drawRect(backgroundColor)
@@ -31,7 +32,7 @@ fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
     TopAppBar(
         title = {
             Text(
-                text = stringResource(R.string.app_name),
+                text = stringResource(title),
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 1.sp
             )
@@ -43,7 +44,7 @@ fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
                 onClick = onSettingClick,
                 painter = painterResource(R.drawable.more_vert),
                 contentDescription = "Setting",
-                tint = MaterialTheme.colorScheme.onPrimary,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .size(40.dp)
                 /*.drawBackdrop(
@@ -56,7 +57,7 @@ fun TitleTopAppBar(index: Int, onSettingClick: () -> Unit){
                 )*/
             )
         }, colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primary
+            containerColor = MaterialTheme.colorScheme.surface
         )
     )
 }
