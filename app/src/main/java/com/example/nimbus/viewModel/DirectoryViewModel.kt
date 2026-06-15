@@ -28,7 +28,7 @@ class DirectoryViewModel : ViewModel() {
      * Call this inside your MainActivity onCreate (or via an init block passing context)
      * to load the saved path from the device's disk right when the app turns on!
      */
-    fun loadSavedDirectoryFromDevice(context: Context) {
+    fun loadSavedDirectory(context: Context) {
         viewModelScope.launch {
             val preferences = context.dataStore.data.first()
             val savedUri = preferences[FOLDER_URI_KEY]

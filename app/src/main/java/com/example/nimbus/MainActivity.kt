@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
 
                 LaunchedEffect(Unit) {
-                    directoryViewModel.loadSavedDirectoryFromDevice(context)
+                    directoryViewModel.loadSavedDirectory(context)
                 }
                 var openSettingPage by remember { mutableStateOf(false) }
 

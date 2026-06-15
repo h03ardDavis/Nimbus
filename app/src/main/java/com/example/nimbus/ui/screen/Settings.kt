@@ -18,6 +18,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -66,7 +68,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.surface)
         ) {
-            //TODO fix issue when app close directory is loss
+            var checked = viewModel.isFolderAccessEnabled
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth()
@@ -85,6 +87,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurface
                                 )
+
                                 Spacer(
                                     modifier = Modifier.width(5.dp)
                                 )
@@ -108,11 +111,22 @@ fun SettingPage(onBackClick: () -> Unit) {
                             fontSize = 20.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        IconButtonComponent(
-                            onClick = { directoryPickerLauncher.launch(null) },
-                            painter = painterResource(R.drawable.add),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface
+                        Switch(
+                            checked = checked,
+                            onCheckedChange = {
+                                checked = it
+                                if (checked) {
+                                    directoryPickerLauncher.launch(null)
+                                }else{
+                                    viewModel.disableFolderAccess(context)
+                                }
+                            },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.primary,
+                                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
+                                uncheckedThumbColor = MaterialTheme.colorScheme.secondary,
+                                uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
+                            )
                         )
 
                     }
