@@ -18,16 +18,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -58,7 +52,7 @@ fun SettingPage(onBackClick: () -> Unit) {
 
             context.contentResolver.takePersistableUriPermission(uri, takeFlags)
 
-            viewModel.saveFolderUri(uri.toString())
+            viewModel.saveFolderUri(context,uri.toString())
             // Save the URI string to DataStore / SharedPreferences for future use
             val selectedDirectoryUriString = uri.toString()
             println("Selected Directory: $selectedDirectoryUriString")
@@ -72,7 +66,6 @@ fun SettingPage(onBackClick: () -> Unit) {
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.surface)
         ) {
-            var checked by remember { mutableStateOf(false) }
             //TODO fix issue when app close directory is loss
             LazyColumn(
                 state = listState,
@@ -115,20 +108,11 @@ fun SettingPage(onBackClick: () -> Unit) {
                             fontSize = 20.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Switch(
-                            checked = checked,
-                            onCheckedChange = {
-                                checked = it
-                                if (checked) {
-                                    directoryPickerLauncher.launch(null)
-                                }
-                            },
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = MaterialTheme.colorScheme.primary,
-                                checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                                uncheckedThumbColor = MaterialTheme.colorScheme.secondary,
-                                uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
-                            )
+                        IconButtonComponent(
+                            onClick = { directoryPickerLauncher.launch(null) },
+                            painter = painterResource(R.drawable.add),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface
                         )
 
                     }
