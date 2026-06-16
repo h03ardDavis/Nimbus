@@ -40,6 +40,8 @@ android {
 }
 
 dependencies {
+    val media3_version = "1.10.1"
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.foundation.layout)
@@ -52,7 +54,11 @@ dependencies {
     implementation("io.github.kyant0:backdrop:2.0.0-alpha03")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
     implementation("androidx.documentfile:documentfile:1.0.1")
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("androidx.datastore:datastore-preferences:1.2.1")
+    implementation(libs.androidx.media3.common.ktx)
+    implementation(libs.androidx.media3.inspector)
+    implementation("androidx.media3:media3-exoplayer:${media3_version}")
+    implementation(libs.kotlinx.coroutines.guava)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

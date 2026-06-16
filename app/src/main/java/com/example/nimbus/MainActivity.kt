@@ -21,6 +21,7 @@ import com.example.nimbus.ui.screen.SettingPage
 import com.example.nimbus.ui.screen.MainPage
 import com.example.nimbus.viewModel.DirectoryViewModel
 
+
 class MainActivity : ComponentActivity() {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
 
                 LaunchedEffect(Unit) {
-                    directoryViewModel.loadSavedDirectory(context)
+                    directoryViewModel.loadSavedFolderPath(context)
                 }
                 var openSettingPage by remember { mutableStateOf(false) }
 

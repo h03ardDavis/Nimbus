@@ -16,7 +16,7 @@ private val Context.dataStore by preferencesDataStore(name = "nimbus_settings")
 class DirectoryViewModel : ViewModel() {
 
     // Unique device key identifier for our folder path string
-    private val FOLDER_URI_KEY = stringPreferencesKey("selected_folder_uri")
+    private val folderPathKey = stringPreferencesKey("selected_folder_uri")
 
     var isFolderAccessEnabled by mutableStateOf(false)
         private set
@@ -28,10 +28,10 @@ class DirectoryViewModel : ViewModel() {
      * Call this inside your MainActivity onCreate (or via an init block passing context)
      * to load the saved path from the device's disk right when the app turns on!
      */
-    fun loadSavedDirectory(context: Context) {
+    fun loadSavedFolderPath(context: Context) {
         viewModelScope.launch {
             val preferences = context.dataStore.data.first()
-            val savedUri = preferences[FOLDER_URI_KEY]
+            val savedUri = preferences[folderPathKey]
 
             if (!savedUri.isNullOrBlank()) {
                 selectedFolderUriString = savedUri
@@ -44,14 +44,14 @@ class DirectoryViewModel : ViewModel() {
      * Saves the folder string to runtime memory AND permanently flushes it
      * onto the device storage disk.
      */
-    fun saveFolderUri(context: Context, uriString: String) {
+    fun saveFolderPathUri(context: Context, uriString: String) {
         selectedFolderUriString = uriString
         isFolderAccessEnabled = true
 
         // COMMUNICATE WITH DEVICE: Spin up a background routine to save the string permanently
         viewModelScope.launch {
             context.dataStore.edit { preferences ->
-                preferences[FOLDER_URI_KEY] = uriString
+                preferences[folderPathKey] = uriString
             }
         }
     }
@@ -65,7 +65,7 @@ class DirectoryViewModel : ViewModel() {
 
         viewModelScope.launch {
             context.dataStore.edit { preferences ->
-                preferences.remove(FOLDER_URI_KEY)
+                preferences.remove(folderPathKey)
             }
         }
     }

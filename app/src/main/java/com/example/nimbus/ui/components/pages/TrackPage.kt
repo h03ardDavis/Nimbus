@@ -2,6 +2,7 @@ package com.example.nimbus.ui.components.pages
 
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,9 +23,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.media3.common.util.UnstableApi
 import com.example.nimbus.viewModel.DirectoryViewModel
 import kotlin.text.startsWith
 
+
+@OptIn(UnstableApi::class)
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun TracksPage() {
@@ -34,13 +38,13 @@ fun TracksPage() {
     //1. Convert your saved string back into a real Android Uri object safely
     val uriString = viewModel.selectedFolderUriString
     val directoryUri = remember(uriString) {
-        if(!uriString.isNullOrBlank()) Uri.parse(uriString) else null
+        if (!uriString.isNullOrBlank()) Uri.parse(uriString) else null
     }
 
     //2.Read the directory entries using DocumentFile API
     val filesList = remember(directoryUri) {
         if (directoryUri != null) {
-            val documentFile = DocumentFile.fromTreeUri(context,directoryUri)
+            val documentFile = DocumentFile.fromTreeUri(context, directoryUri)
             //List all files inside the folder, or an empty array if none found
             documentFile?.listFiles()?.filter { file ->
                 val mimeType = file.type
@@ -58,7 +62,7 @@ fun TracksPage() {
 
                         )
             } ?: emptyList()
-        }else {
+        } else {
             emptyList()
         }
     }
@@ -67,20 +71,20 @@ fun TracksPage() {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
-        ){
+        ) {
             Text(
                 text = if (directoryUri == null) "No folder selected. Please check Setting" else "No files found in folder.",
                 color = Color.Gray
             )
         }
-    }else {
+    } else {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement =  Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(filesList) {file ->
-                file.name?.let {fileName ->
+            items(filesList) { file ->
+                file.name?.let { fileName ->
                     Text(
                         text = fileName,
                         fontSize = 16.sp,
