@@ -1,8 +1,6 @@
 package com.example.nimbus.ui.screen
 
-import android.content.Context
 import android.content.Intent
-import android.media.browse.MediaBrowser
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,7 +32,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.media3.common.MediaItem
 import com.example.nimbus.R
 import com.example.nimbus.ui.components.IconButtonComponent
 import com.example.nimbus.ui.theme.NimbusTheme
@@ -47,7 +44,7 @@ fun SettingPage(onBackClick: () -> Unit) {
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
-    val directoryPickerLauncher = rememberLauncherForActivityResult(
+    val folderPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
     ) {uri: Uri? ->
         if (uri != null) {
@@ -58,9 +55,6 @@ fun SettingPage(onBackClick: () -> Unit) {
             context.contentResolver.takePersistableUriPermission(uri, takeFlags)
 
             viewModel.saveFolderPathUri(context,uri.toString())
-            // Save the URI string to DataStore / SharedPreferences for future use
-            val selectedDirectoryUriString = uri.toString()
-            println("Selected Directory: $selectedDirectoryUriString")
         }
     }
 
@@ -119,7 +113,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                             onCheckedChange = {
                                 checked = it
                                 if (checked) {
-                                    directoryPickerLauncher.launch(null)
+                                    folderPickerLauncher.launch(null)
                                 }else{
                                     viewModel.disableFolderAccess(context)
                                 }

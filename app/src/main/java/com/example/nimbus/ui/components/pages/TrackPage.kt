@@ -26,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.util.UnstableApi
 import com.example.nimbus.viewModel.DirectoryViewModel
 import kotlin.text.startsWith
+import androidx.core.net.toUri
 
 
 @OptIn(UnstableApi::class)
@@ -38,7 +39,7 @@ fun TracksPage() {
     //1. Convert your saved string back into a real Android Uri object safely
     val uriString = viewModel.selectedFolderUriString
     val directoryUri = remember(uriString) {
-        if (!uriString.isNullOrBlank()) Uri.parse(uriString) else null
+        if (!uriString.isNullOrBlank()) uriString.toUri() else null
     }
 
     //2.Read the directory entries using DocumentFile API

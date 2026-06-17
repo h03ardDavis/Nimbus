@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(Unit) {
                     directoryViewModel.loadSavedFolderPath(context)
                 }
+
                 var openSettingPage by remember { mutableStateOf(false) }
 
                 if (openSettingPage){

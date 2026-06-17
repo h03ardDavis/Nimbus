@@ -11,7 +11,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+
 private val Context.dataStore by preferencesDataStore(name = "nimbus_settings")
+//TODO Uri store to Shared Preference once app close or not in use
 
 class DirectoryViewModel : ViewModel() {
 
@@ -24,6 +26,22 @@ class DirectoryViewModel : ViewModel() {
     var selectedFolderUriString by mutableStateOf<String?>("")
         private set
 
+
+
+    /**
+     * Saves the folder string to runtime memory AND permanently flushes it
+     * onto the device storage disk.
+     */
+    fun saveFolderPathUri(context: Context, uriString: String) {
+        selectedFolderUriString = uriString
+        isFolderAccessEnabled = true
+
+        viewModelScope.launch {
+            context.dataStore.edit { preferences ->
+                preferences[folderPathKey] = uriString
+            }
+        }
+    }
     /**
      * Call this inside your MainActivity onCreate (or via an init block passing context)
      * to load the saved path from the device's disk right when the app turns on!
@@ -36,22 +54,6 @@ class DirectoryViewModel : ViewModel() {
             if (!savedUri.isNullOrBlank()) {
                 selectedFolderUriString = savedUri
                 isFolderAccessEnabled = true
-            }
-        }
-    }
-
-    /**
-     * Saves the folder string to runtime memory AND permanently flushes it
-     * onto the device storage disk.
-     */
-    fun saveFolderPathUri(context: Context, uriString: String) {
-        selectedFolderUriString = uriString
-        isFolderAccessEnabled = true
-
-        // COMMUNICATE WITH DEVICE: Spin up a background routine to save the string permanently
-        viewModelScope.launch {
-            context.dataStore.edit { preferences ->
-                preferences[folderPathKey] = uriString
             }
         }
     }
