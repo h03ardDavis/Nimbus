@@ -20,10 +20,10 @@ class DirectoryViewModel : ViewModel() {
     // Unique device key identifier for our folder path string
     private val folderPathKey = stringPreferencesKey("selected_folder_uri")
 
-    var isFolderAccessEnabled by mutableStateOf(false)
+    var folderAccessEnabled by mutableStateOf(false)
         private set
 
-    var selectedFolderUriString by mutableStateOf<String?>("")
+    var folderUriString by mutableStateOf<String?>("")
         private set
 
 
@@ -33,8 +33,8 @@ class DirectoryViewModel : ViewModel() {
      * onto the device storage disk.
      */
     fun saveFolderPathUri(context: Context, uriString: String) {
-        selectedFolderUriString = uriString
-        isFolderAccessEnabled = true
+        folderUriString = uriString
+        folderAccessEnabled = true
 
         viewModelScope.launch {
             context.dataStore.edit { preferences ->
@@ -52,8 +52,8 @@ class DirectoryViewModel : ViewModel() {
             val savedUri = preferences[folderPathKey]
 
             if (!savedUri.isNullOrBlank()) {
-                selectedFolderUriString = savedUri
-                isFolderAccessEnabled = true
+                folderUriString = savedUri
+                folderAccessEnabled = true
             }
         }
     }
@@ -62,8 +62,8 @@ class DirectoryViewModel : ViewModel() {
      * Wipes out the directory tracking memory and clears it from the device storage.
      */
     fun disableFolderAccess(context: Context) {
-        isFolderAccessEnabled = false
-        selectedFolderUriString = null
+        folderAccessEnabled = false
+        folderUriString = null
 
         viewModelScope.launch {
             context.dataStore.edit { preferences ->

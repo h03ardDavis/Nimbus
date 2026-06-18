@@ -65,7 +65,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.surface)
         ) {
-            var checked = viewModel.isFolderAccessEnabled
+            var checked = viewModel.folderAccessEnabled
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth()

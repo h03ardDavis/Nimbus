@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
@@ -20,13 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.util.UnstableApi
+import com.example.nimbus.ui.components.TrackEntries
 import com.example.nimbus.viewModel.DirectoryViewModel
-import kotlin.text.startsWith
-import androidx.core.net.toUri
 
 
 @OptIn(UnstableApi::class)
@@ -37,7 +34,7 @@ fun TracksPage() {
     val context = LocalContext.current
 
     //1. Convert your saved string back into a real Android Uri object safely
-    val uriString = viewModel.selectedFolderUriString
+    val uriString = viewModel.folderUriString
     val directoryUri = remember(uriString) {
         if (!uriString.isNullOrBlank()) uriString.toUri() else null
     }
@@ -85,16 +82,11 @@ fun TracksPage() {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(filesList) { file ->
-                file.name?.let { fileName ->
-                    Text(
-                        text = fileName,
-                        fontSize = 16.sp,
-                        color = Color.Black,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
-                    )
-                }
+                TrackEntries(
+                    popMenu = {},
+                    context = context,
+                    uri = file.uri
+                )
             }
         }
     }
