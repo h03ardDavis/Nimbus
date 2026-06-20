@@ -11,14 +11,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import androidx.documentfile.provider.DocumentFile
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.util.UnstableApi
 import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
@@ -29,7 +29,6 @@ import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 @Composable
 fun TracksPage() {
     val viewModel = viewModel<DirectoryViewModel>()
-    val context = LocalContext.current
 
     //1. Convert your saved string back into a real Android Uri object safely
     val uriString = viewModel.folderUriString
@@ -37,31 +36,8 @@ fun TracksPage() {
         if (!uriString.isNullOrBlank()) uriString.toUri() else null
     }
 
-    //2.Read the directory entries using DocumentFile API
-    val filesList = remember(directoryUri) {
-        if (directoryUri != null) {
-            val documentFile = DocumentFile.fromTreeUri(context, directoryUri)
-            //List all files inside the folder, or an empty array if none found
-            documentFile?.listFiles()?.filter { file ->
-                val mimeType = file.type
-                val name = file.name?.lowercase() ?: ""
+    val filesList by viewModel.filesList.collectAsStateWithLifecycle()
 
-                file.isFile && (
-                        (mimeType != null && mimeType.startsWith("audio")) ||
-                                name.endsWith("mp3") ||
-                                name.endsWith("m4a") ||
-                                name.endsWith("m4a") ||
-                                name.endsWith("wav") ||
-                                name.endsWith("flac") ||
-                                name.endsWith("ogg") ||
-                                name.endsWith("acc")
-
-                        )
-            } ?: emptyList()
-        } else {
-            emptyList()
-        }
-    }
     //3. Render the file names cleanly using a scrollable LazyColumn
     if (filesList.isEmpty()) {
         Box(
@@ -79,11 +55,11 @@ fun TracksPage() {
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(filesList) { file ->
+            items(items = filesList, key = { it.uri.toString() }) { file ->
                 TrackEntries(
                     popMenu = {},
-                    context = context,
-                    uri = file.uri
+                    uri = file.uri,
+                    viewModel = viewModel
                 )
             }
         }

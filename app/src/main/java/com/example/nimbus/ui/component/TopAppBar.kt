@@ -1,4 +1,4 @@
-package com.example.nimbus.ui.components
+package com.example.nimbus.ui.component
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi

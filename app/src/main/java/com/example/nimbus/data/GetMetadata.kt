@@ -12,25 +12,30 @@ data class TrackMetaData(
     val title: String?,
     val artist: String?,
     val album: String?,
-    val artwork: Bitmap?
+    val artworkBytes: ByteArray?
 )
 
 suspend fun getMetadata(context: Context, uri: Uri?): TrackMetaData = withContext(Dispatchers.IO){
+    if (uri == null) return@withContext TrackMetaData(null, null, null, null)
     val mmr = MediaMetadataRetriever()
     try {
-        mmr.setDataSource(context,uri)
+        mmr.setDataSource(context, uri)
 
         val title = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
         val artist = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
         val album = mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ALBUM)
 
         val artBytes = mmr.embeddedPicture
-        val artwork = if (artBytes != null) {
-            BitmapFactory.decodeByteArray(artBytes,0,artBytes.size)
-        }else null
 
-        TrackMetaData(title,artist,album, artwork)
+        TrackMetaData(title, artist, album, artBytes)
+    } catch (e: Exception) {
+        e.printStackTrace()
+        TrackMetaData(null, null, null, null)
     } finally {
-        mmr.release()
+        try {
+            mmr.release()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 }

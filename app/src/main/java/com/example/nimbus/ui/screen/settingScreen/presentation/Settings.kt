@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.R
-import com.example.nimbus.ui.components.IconButtonComponent
+import com.example.nimbus.ui.component.IconButtonComponent
 import com.example.nimbus.ui.theme.NimbusTheme
 import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 

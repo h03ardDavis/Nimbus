@@ -1,16 +1,15 @@
 package com.example.nimbus.ui.screen.settingScreen.data
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
 
 class PermissionsViewModel: ViewModel() {
     val visiblePermissionDialogQueue = mutableStateListOf<String>()
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     fun dismissDialog (){
-        visiblePermissionDialogQueue.removeLast()
+        if (visiblePermissionDialogQueue.isNotEmpty()) {
+            visiblePermissionDialogQueue.removeAt(visiblePermissionDialogQueue.size - 1)
+        }
     }
 
     fun onPermissionResult(

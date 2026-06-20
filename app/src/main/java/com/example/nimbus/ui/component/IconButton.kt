@@ -1,4 +1,4 @@
-package com.example.nimbus.ui.components
+package com.example.nimbus.ui.component
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
