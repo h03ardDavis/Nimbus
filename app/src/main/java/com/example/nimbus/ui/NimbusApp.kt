@@ -1,4 +1,4 @@
-package com.example.nimbus
+package com.example.nimbus.ui
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.nimbus.R
 import com.example.nimbus.ui.components.TabSelection
 import com.example.nimbus.ui.components.TitleTopAppBar
 import com.example.nimbus.ui.screen.trackScreen.presentation.TracksPage
@@ -42,7 +43,7 @@ fun MainPage(onSettingClick: () -> Unit) {
             containerColor = Color(0xFF4F5052),
             topBar = {
                 Column(modifier = Modifier.background(MaterialTheme.colorScheme.primary)){
-                    TitleTopAppBar(pagerState.currentPage,R.string.app_name, onSettingClick)
+                    TitleTopAppBar(pagerState.currentPage, R.string.app_name, onSettingClick)
                     TabSelection(pagerState = pagerState, tabs = tabs,Modifier.fillMaxWidth())
                 }
             }, floatingActionButton = {

@@ -1,4 +1,4 @@
-package com.example.nimbus
+package com.example.nimbus.ui
 
 import android.os.Build
 import android.os.Bundle
