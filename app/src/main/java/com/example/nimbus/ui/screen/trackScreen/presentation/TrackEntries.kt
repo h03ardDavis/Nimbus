@@ -1,4 +1,4 @@
-package com.example.nimbus.ui.components
+package com.example.nimbus.ui.screen.trackScreen.presentation
 
 import android.content.Context
 import android.net.Uri
@@ -21,12 +21,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.nimbus.R
-import com.example.nimbus.utils.TrackMetaData
-import com.example.nimbus.utils.getMetadata
+import com.example.nimbus.data.TrackMetaData
+import com.example.nimbus.data.getMetadata
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import com.example.nimbus.ui.components.IconButtonComponent
 
 @Composable
 fun TrackEntries(

@@ -1,4 +1,4 @@
-package com.example.nimbus.ui.screen
+package com.example.nimbus.ui.screen.settingScreen.presentation
 
 import android.content.Intent
 import android.net.Uri
@@ -35,7 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.R
 import com.example.nimbus.ui.components.IconButtonComponent
 import com.example.nimbus.ui.theme.NimbusTheme
-import com.example.nimbus.viewModel.DirectoryViewModel
+import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
@@ -57,8 +57,6 @@ fun SettingPage(onBackClick: () -> Unit) {
             viewModel.saveFolderPathUri(context,uri.toString())
         }
     }
-
-
     NimbusTheme() {
         Box(
             modifier = Modifier

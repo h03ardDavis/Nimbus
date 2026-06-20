@@ -1,4 +1,4 @@
-package com.example.nimbus.utils
+package com.example.nimbus.data
 
 import android.content.Context
 import android.graphics.Bitmap

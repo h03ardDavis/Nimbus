@@ -1,4 +1,4 @@
-package com.example.nimbus.viewModel
+package com.example.nimbus.ui.screen.settingScreen.data
 
 import android.content.Context
 import androidx.compose.runtime.getValue

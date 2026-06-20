@@ -1,4 +1,4 @@
-package com.example.nimbus.ui.screen
+package com.example.nimbus
 
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -24,10 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.example.nimbus.R
 import com.example.nimbus.ui.components.TabSelection
 import com.example.nimbus.ui.components.TitleTopAppBar
-import com.example.nimbus.ui.components.pages.TracksPage
+import com.example.nimbus.ui.screen.trackScreen.presentation.TracksPage
 import com.example.nimbus.ui.theme.NimbusTheme
 
 @RequiresApi(Build.VERSION_CODES.O)

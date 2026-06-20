@@ -17,9 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.nimbus.ui.theme.NimbusTheme
-import com.example.nimbus.ui.screen.SettingPage
-import com.example.nimbus.ui.screen.MainPage
-import com.example.nimbus.viewModel.DirectoryViewModel
+import com.example.nimbus.ui.screen.settingScreen.presentation.SettingPage
+import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 
 
 class MainActivity : ComponentActivity() {

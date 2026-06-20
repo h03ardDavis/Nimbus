@@ -1,6 +1,5 @@
-package com.example.nimbus.ui.components.pages
+package com.example.nimbus.ui.screen.trackScreen.presentation
 
-import android.net.Uri
 import android.os.Build
 import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
@@ -22,8 +21,7 @@ import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.util.UnstableApi
-import com.example.nimbus.ui.components.TrackEntries
-import com.example.nimbus.viewModel.DirectoryViewModel
+import com.example.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 
 
 @OptIn(UnstableApi::class)
