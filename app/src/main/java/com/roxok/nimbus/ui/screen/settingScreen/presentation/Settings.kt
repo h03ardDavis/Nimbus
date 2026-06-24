@@ -1,7 +1,11 @@
 package com.roxok.nimbus.ui.screen.settingScreen.presentation
 
+import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -31,47 +35,54 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat.shouldShowRequestPermissionRationale
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.component.IconButtonComponent
+import com.roxok.nimbus.ui.screen.settingScreen.data.ExternalPermissionTextProvider
+import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionDialog
+import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
-import com.roxok.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
 fun SettingPage(onBackClick: () -> Unit) {
-    val viewModel = viewModel<DirectoryViewModel>()
+    //val viewModel = viewModel<DirectoryViewModel>()
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
-    val folderPickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocumentTree()
-    ) {uri: Uri? ->
-        if (uri != null) {
-            // Take persistent permission so you can access the directory even after app restarts
-            val takeFlags: Int = Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+    val permissionsViewModel = viewModel<PermissionsViewModel>()
+    val dialogQueue = permissionsViewModel.visiblePermissionDialogQueue
 
-            context.contentResolver.takePersistableUriPermission(uri, takeFlags)
+    val multiplePermissionResultLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+        onResult = { perms ->
+            perms.keys.forEach { permission ->
+                permissionsViewModel.onPermissionResult(
+                    permission = permission,
+                    isGranted = perms[permission] == true
+                )
+            }
 
-            viewModel.saveFolderPathUri(context,uri.toString())
         }
-    }
+    )
+
     NimbusTheme() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.surface)
         ) {
-            var checked = viewModel.folderAccessEnabled
+            var checked = permissionsViewModel.externalAccessEnabled
+
+            //var checked = viewModel.folderAccessEnabled
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 item {
                     TopAppBar(
-                        modifier = Modifier/*.offset { IntOffset(-10.dp.roundToPx(), 0.dp.roundToPx()) }
-                    Allows offset to be shifted to the left*/,
+                        modifier = Modifier,
                         title = {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically
@@ -110,10 +121,20 @@ fun SettingPage(onBackClick: () -> Unit) {
                             checked = checked,
                             onCheckedChange = {
                                 checked = it
+                                permissionsViewModel.savePermissionState(context, checked)
                                 if (checked) {
-                                    folderPickerLauncher.launch(null)
+                                    val permissionsToRequest = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                        arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
+                                    } else {
+                                        arrayOf(
+                                            Manifest.permission.READ_EXTERNAL_STORAGE,
+                                            Manifest.permission.WRITE_EXTERNAL_STORAGE
+                                        )
+                                    }
+                                    multiplePermissionResultLauncher.launch(permissionsToRequest)
+                                   // folderPickerLauncher.launch(null)
                                 }else{
-                                    viewModel.disableFolderAccess(context)
+                                   // viewModel.disableFolderAccess(context)
                                 }
                             },
                             colors = SwitchDefaults.colors(
@@ -123,12 +144,49 @@ fun SettingPage(onBackClick: () -> Unit) {
                                 uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
                             )
                         )
+                        dialogQueue
+                            .reversed()
+                            .forEach { permission ->
+                                PermissionDialog(
+                                    permissionTextProvider = when (permission) {
+                                        Manifest.permission.WRITE_EXTERNAL_STORAGE -> {
+                                            ExternalPermissionTextProvider()
+                                        }
+                                        Manifest.permission.READ_EXTERNAL_STORAGE -> {
+                                            ExternalPermissionTextProvider()
+                                        }
+                                        Manifest.permission.READ_MEDIA_AUDIO -> {
+                                            ExternalPermissionTextProvider()
+                                        }
+
+                                        else -> return@forEach
+                                    },
+                                    isPermanentlyDeclined = !shouldShowRequestPermissionRationale(context as Activity, permission),
+                                    onDismiss = permissionsViewModel::dismissDialog,
+                                    onOkClick = {
+                                        permissionsViewModel.dismissDialog()
+                                        multiplePermissionResultLauncher.launch(
+                                            arrayOf(permission)
+                                        )
+                                    },
+                                    onGoToAppSettingsClick = {
+                                        (context as? Activity)?.openAppSetting()
+                                    }
+                                )
+                            }
 
                     }
                 }
             }
         }
     }
+}
+
+fun Activity.openAppSetting() {
+    Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.fromParts("package", packageName, null)
+    ).also(::startActivity)
 }
 
 @Preview

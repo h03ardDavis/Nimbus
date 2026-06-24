@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import androidx.core.net.toUri
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -29,7 +28,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val Context.dataStore by preferencesDataStore(name = "nimbus_settings")
+import com.roxok.nimbus.data.dataStore
 
 class DirectoryViewModel(application: Application) : AndroidViewModel(application) {
 

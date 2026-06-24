@@ -1,9 +1,26 @@
 package com.roxok.nimbus.ui.screen.settingScreen.data
 
+import android.content.Context
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlin.text.isNullOrBlank
+
+import com.roxok.nimbus.data.dataStore
 
 class PermissionsViewModel: ViewModel() {
+    private val statePathKey = stringPreferencesKey("user_preference")
+
+    var externalAccessEnabled by mutableStateOf(false)
+        private set
+
     val visiblePermissionDialogQueue = mutableStateListOf<String>()
 
     fun dismissDialog (){
@@ -18,6 +35,27 @@ class PermissionsViewModel: ViewModel() {
     ){
         if(!isGranted){
             visiblePermissionDialogQueue.add(0, permission)
+        }
+    }
+
+    fun savePermissionState(context: Context, state: Boolean) {
+        externalAccessEnabled = state
+
+        viewModelScope.launch {
+            context.dataStore.edit { preferences ->
+                preferences[statePathKey] = state.toString()
+            }
+        }
+    }
+
+    fun loadSavedFolderPath(context: Context) {
+        viewModelScope.launch {
+            val preferences = context.dataStore.data.first()
+            val state = preferences[statePathKey]
+
+            if (!state.isNullOrBlank()  ) {
+                externalAccessEnabled = state.toBoolean()
+            }
         }
     }
 

@@ -19,6 +19,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
+import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 
 
 class MainActivity : ComponentActivity() {
@@ -29,11 +30,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NimbusTheme() {
-                val directoryViewModel = viewModel<DirectoryViewModel>()
+                val permissionsViewModel = viewModel<PermissionsViewModel>()
                 val context = LocalContext.current
 
                 LaunchedEffect(Unit) {
-                    directoryViewModel.loadSavedFolderPath(context)
+                    permissionsViewModel.loadSavedFolderPath(context)
                 }
 
                 var openSettingPage by remember { mutableStateOf(false) }
