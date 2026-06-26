@@ -1,15 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
     namespace = "com.roxok.nimbus"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.example.nimbus"
@@ -59,6 +56,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.2.1")
     implementation(libs.androidx.media3.common.ktx)
     implementation(libs.androidx.media3.inspector)
+    implementation(libs.kotlinx.serialization.json)
     implementation("androidx.media3:media3-exoplayer:${media3_version}")
     implementation(libs.kotlinx.coroutines.guava)
     implementation("androidx.navigation3:navigation3-runtime:1.2.0-alpha04")
