@@ -1,6 +1,8 @@
 package com.roxok.nimbus.ui.screen.settingScreen.data
 
+import android.Manifest
 import android.content.Context
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,9 +20,6 @@ import com.roxok.nimbus.data.dataStore
 class PermissionsViewModel: ViewModel() {
     private val statePathKey = stringPreferencesKey("user_preference")
 
-    var externalAccessEnabled by mutableStateOf(false)
-        private set
-
     val visiblePermissionDialogQueue = mutableStateListOf<String>()
 
     fun dismissDialog (){
@@ -37,7 +36,17 @@ class PermissionsViewModel: ViewModel() {
             visiblePermissionDialogQueue.add(0, permission)
         }
     }
+    var externalAccessEnabled by mutableStateOf(false)
+        private set
 
+    val permissionsToRequest = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
+    } else {
+        arrayOf(
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+        )
+    }
     fun savePermissionState(context: Context, state: Boolean) {
         externalAccessEnabled = state
 
@@ -47,7 +56,6 @@ class PermissionsViewModel: ViewModel() {
             }
         }
     }
-
     fun loadSavedFolderPath(context: Context) {
         viewModelScope.launch {
             val preferences = context.dataStore.data.first()

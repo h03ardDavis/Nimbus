@@ -113,7 +113,7 @@ fun SettingPage(onBackClick: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Allow Folder Access",
+                            text = "Enabled File Access",
                             fontSize = 20.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -123,18 +123,12 @@ fun SettingPage(onBackClick: () -> Unit) {
                                 checked = it
                                 permissionsViewModel.savePermissionState(context, checked)
                                 if (checked) {
-                                    val permissionsToRequest = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                        arrayOf(Manifest.permission.READ_MEDIA_AUDIO)
-                                    } else {
-                                        arrayOf(
-                                            Manifest.permission.READ_EXTERNAL_STORAGE,
-                                            Manifest.permission.WRITE_EXTERNAL_STORAGE
-                                        )
-                                    }
+                                    val permissionsToRequest = permissionsViewModel.permissionsToRequest
                                     multiplePermissionResultLauncher.launch(permissionsToRequest)
                                    // folderPickerLauncher.launch(null)
                                 }else{
                                    // viewModel.disableFolderAccess(context)
+                                    
                                 }
                             },
                             colors = SwitchDefaults.colors(
@@ -144,40 +138,39 @@ fun SettingPage(onBackClick: () -> Unit) {
                                 uncheckedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
                             )
                         )
-                        dialogQueue
-                            .reversed()
-                            .forEach { permission ->
-                                PermissionDialog(
-                                    permissionTextProvider = when (permission) {
-                                        Manifest.permission.WRITE_EXTERNAL_STORAGE -> {
-                                            ExternalPermissionTextProvider()
-                                        }
-                                        Manifest.permission.READ_EXTERNAL_STORAGE -> {
-                                            ExternalPermissionTextProvider()
-                                        }
-                                        Manifest.permission.READ_MEDIA_AUDIO -> {
-                                            ExternalPermissionTextProvider()
-                                        }
-
-                                        else -> return@forEach
-                                    },
-                                    isPermanentlyDeclined = !shouldShowRequestPermissionRationale(context as Activity, permission),
-                                    onDismiss = permissionsViewModel::dismissDialog,
-                                    onOkClick = {
-                                        permissionsViewModel.dismissDialog()
-                                        multiplePermissionResultLauncher.launch(
-                                            arrayOf(permission)
-                                        )
-                                    },
-                                    onGoToAppSettingsClick = {
-                                        (context as? Activity)?.openAppSetting()
-                                    }
-                                )
-                            }
-
                     }
                 }
             }
+            dialogQueue
+                .reversed()
+                .forEach { permission ->
+                    PermissionDialog(
+                        permissionTextProvider = when (permission) {
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE -> {
+                                ExternalPermissionTextProvider()
+                            }
+                            Manifest.permission.READ_EXTERNAL_STORAGE -> {
+                                ExternalPermissionTextProvider()
+                            }
+                            Manifest.permission.READ_MEDIA_AUDIO -> {
+                                ExternalPermissionTextProvider()
+                            }
+                            else -> return@forEach
+                        },
+                        isPermanentlyDeclined = !shouldShowRequestPermissionRationale(context as Activity, permission),
+                        onDismiss = permissionsViewModel::dismissDialog,
+                        onOkClick = {
+                            permissionsViewModel.dismissDialog()
+                            multiplePermissionResultLauncher.launch(
+                                arrayOf(permission)
+                            )
+                        },
+                        onGoToAppSettingsClick = {
+                            (context as? Activity)?.openAppSetting()
+                        }
+                    )
+                }
+
         }
     }
 }

@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.component.TabSelection
 import com.roxok.nimbus.ui.component.TitleTopAppBar
-import com.roxok.nimbus.ui.screen.trackScreen.presentation.TracksPage
+import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -83,7 +83,7 @@ fun MainPage(onSettingClick: () -> Unit) {
                     //.padding(innerPadding)
                 ) { page ->
                     when (page) {
-                        2 -> TracksPage()
+                        2 -> TrackScreen()
                     }
 
                 }

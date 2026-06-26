@@ -9,22 +9,24 @@ import androidx.compose.ui.graphics.Color
 
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color.Black,
+    primary = SkyBlue,
     secondary = Color.LightGray,
     onPrimary = Color.White,
-    background = Color.Black
+    background = Color.Black,
+    surface = DarkGray,
+    surfaceContainerLow = Color.LightGray,
+    onSurface = Color.White
     //tertiary = Pink80
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color.Gray,
-    primaryContainer = Color.Gray,
+    primary = SkyBlue,
     secondary = Color.LightGray,
     //tertiary = Pink40,
     background = Color.White,
 
     surface = Color(0xFFFFFBFE),
-    onPrimary = Color.Black,
+    onPrimary = DarkGray,
     onSecondary = Color.White,
     onTertiary = Color.White,
     onBackground = Color(0xFF1C1B1F),

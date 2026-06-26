@@ -1,4 +1,4 @@
-package com.roxok.nimbus.ui.screen.trackScreen.presentation
+package com.roxok.nimbus.ui.screen.trackScreen.components
 
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -95,6 +96,7 @@ fun TrackEntries(
             ) {
                 Text(
                     text = metadata?.title ?: "Loading...",
+                    overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onPrimary,
                     maxLines = 1
                 )

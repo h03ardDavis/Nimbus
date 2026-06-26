@@ -3,6 +3,8 @@ package com.roxok.nimbus.ui.component
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -24,19 +26,16 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
 fun TitleTopAppBar(index: Int, @StringRes title:Int, onSettingClick: () -> Unit){
-    val backgroundColor = Color.White
-    val backdrop = rememberLayerBackdrop(){
-        drawRect(backgroundColor)
-        drawContent()
-    }
     TopAppBar(
         title = {
             Text(
                 text = stringResource(title),
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
                 letterSpacing = 1.sp
             )
         },
+        modifier = Modifier.fillMaxWidth(),
         actions = {
 
             Spacer(Modifier.width(5.dp))
