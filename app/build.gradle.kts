@@ -40,6 +40,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.navigation.common.ktx)
     val media3_version = "1.10.1"
 
     implementation(platform(libs.androidx.compose.bom))
@@ -60,6 +61,9 @@ dependencies {
     implementation(libs.androidx.media3.inspector)
     implementation("androidx.media3:media3-exoplayer:${media3_version}")
     implementation(libs.kotlinx.coroutines.guava)
+    implementation("androidx.navigation3:navigation3-runtime:1.2.0-alpha04")
+    implementation("androidx.navigation3:navigation3-ui:1.2.0-alpha04")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.10.0")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

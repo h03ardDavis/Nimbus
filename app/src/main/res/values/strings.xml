@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Nimbus</string>
     <string name="track_screen">Tracks</string>
+    <string name="library_screen">Library</string>
 </resources>

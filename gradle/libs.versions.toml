@@ -12,6 +12,7 @@ composeBom = "2026.02.01"
 foundationLayout = "1.11.2"
 media3CommonKtx = "1.10.1"
 media3Inspector = "1.10.1"
+navigationCommonKtx = "2.9.8"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -32,6 +33,7 @@ androidx-compose-foundation-layout = { group = "androidx.compose.foundation", na
 androidx-media3-common-ktx = { group = "androidx.media3", name = "media3-common-ktx", version.ref = "media3CommonKtx" }
 androidx-media3-inspector = { group = "androidx.media3", name = "media3-inspector", version.ref = "media3Inspector" }
 kotlinx-coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "kotlinxCoroutinesGuava" }
+androidx-navigation-common-ktx = { group = "androidx.navigation", name = "navigation-common-ktx", version.ref = "navigationCommonKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

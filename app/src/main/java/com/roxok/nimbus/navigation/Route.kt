@@ -1,0 +1,17 @@
+package com.roxok.nimbus.navigation
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed interface Route: NavKey {
+
+    @Serializable
+    data object Track: Route
+
+    @Serializable
+    data object Library: Route
+
+    @Serializable
+    data object Create: Route
+}
