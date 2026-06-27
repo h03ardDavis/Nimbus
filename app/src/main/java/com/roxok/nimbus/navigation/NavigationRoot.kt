@@ -16,10 +16,12 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
+import com.roxok.nimbus.ui.theme.NimbusTheme
 
-
+//TODO optimize navigation feel slow
 @Composable
 fun NavigationRoot(
     modifier: Modifier = Modifier
@@ -50,58 +52,68 @@ fun NavigationRoot(
     }
 
     CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides dispatcherOwner) {
-        Scaffold(
-            modifier = modifier,
-            bottomBar = {
-                NimbusNavigationBar(
-                    selectedKey = navigationState.topLevelRoute,
-                    onSelectedKey = {
-                        navigator.navigate(it)
-                    }
+        NimbusTheme(darkTheme = true){
+            Scaffold(
+                modifier = modifier,
+                topBar = {
+                    TitleTopAppBar(
+                        index = 0,
+                        title = navigationState.title,
+                        onSettingClick = {}
+                    )
+                },
+                bottomBar = {
+                    NimbusNavigationBar(
+                        selectedKey = navigationState.topLevelRoute,
+                        onSelectedKey = {
+                            navigator.navigate(it)
+                        },
+                        modifier = Modifier
+                    )
+                }
+            ) { innerPadding ->
+                NavDisplay(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    onBack = navigator::goBack,
+                    entries = navigationState.toEntries(
+                        entryProvider {
+                            entry<Route.Track> {
+                                TrackScreen(
+                                    /* TODO onTodoClick = {
+                                        navigator.navigate(Route.TodoDetail(it)) convert to open album
+                                    }*/
+                                )
+                            }
+                            entry<Route.Create> {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text("Settings")
+                                }
+                            }
+                            entry<Route.Library> {
+                                LibraryScreen()
+                                /*TodoListScreen(
+                                    onTodoClick = {
+                                        navigator.navigate(Route.TodoDetail(it))
+                                    }
+                                )*/
+                            }
+                            /*This would be the album detail
+                            entry<Route.TodoDetail> {
+                                TodoDetailScreen(
+                                    todo = it.todo
+                                )
+                            }*/
+
+                        }
+                    )
                 )
             }
-        ) { innerPadding ->
-            NavDisplay(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                onBack = navigator::goBack,
-                entries = navigationState.toEntries(
-                    entryProvider {
-                        entry<Route.Track> {
-                            TrackScreen(
-                                /* TODO onTodoClick = {
-                                    navigator.navigate(Route.TodoDetail(it)) convert to open album
-                                }*/
-                            )
-                        }
-                        entry<Route.Create> {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text("Settings")
-                            }
-                        }
-                        entry<Route.Library> {
-                            LibraryScreen()
-                            /*TodoListScreen(
-                                onTodoClick = {
-                                    navigator.navigate(Route.TodoDetail(it))
-                                }
-                            )*/
-                        }
-                        /*This would be the album detail
-                        entry<Route.TodoDetail> {
-                            TodoDetailScreen(
-                                todo = it.todo
-                            )
-                        }*/
-
-                    }
-                )
-            )
         }
     }
 }

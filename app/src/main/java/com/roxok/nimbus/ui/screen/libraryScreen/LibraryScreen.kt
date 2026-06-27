@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.roxok.nimbus.R
@@ -21,28 +22,17 @@ fun LibraryScreen() {
     val listState = rememberLazyListState()
 
     NimbusTheme(darkTheme = true){
-        Scaffold(
-            topBar = {
-                TitleTopAppBar(
-                    index = 0,
-                    title = R.string.library_screen,
-                    onSettingClick = { },
+        LazyColumn (
+            state = listState,
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .border(
+                    width = 3.dp,
+                    color = MaterialTheme.colorScheme.surface
                 )
-            }
-        ) { innerPadding ->
-            LazyColumn (
-                state = listState,
-                contentPadding = innerPadding,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(
-                        width = 3.dp,
-                        color = MaterialTheme.colorScheme.surface
-                    )
-            ) {
+        ) {
 
-            }
         }
     }
 }

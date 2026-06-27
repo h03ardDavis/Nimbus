@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
 }
 @Preview
 @Composable
-fun preview(){
+fun Preview(){
     NimbusTheme() {
         NimbusApp()
     }

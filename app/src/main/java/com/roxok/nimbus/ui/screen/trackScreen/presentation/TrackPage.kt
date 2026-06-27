@@ -36,46 +36,35 @@ fun TrackScreen() {
     val listState = rememberLazyListState()
 
     NimbusTheme(darkTheme = true){
-        Scaffold(
-            topBar = {
-                TitleTopAppBar(
-                    index = 0,
-                    title = R.string.track_screen,
-                    onSettingClick = { },
+        LazyColumn (
+            state = listState,
+            modifier = Modifier.
+                fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .border(
+                    width = 3.dp,
+                    color = MaterialTheme.colorScheme.surface
                 )
-            }
-        ) { innerPadding ->
-            LazyColumn (
-                state = listState,
-                contentPadding = innerPadding,
-                modifier = Modifier.
-                    fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(
-                        width = 3.dp,
-                        color = MaterialTheme.colorScheme.surface
+        ) {
+            item {
+                Row(
+                modifier = Modifier
+                    .padding(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+                ) {
+                    SortFilterButton(
+                        text = "Sort",
+                        onClick = {/*TODO*/},
+                        state = sortState,
+                        modifier = Modifier.size(width = 60.dp, height = 30.dp),
                     )
-            ) {
-                item {
-                    Row(
-                    modifier = Modifier
-                        .padding(5.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        SortFilterButton(
-                            text = "Sort",
-                            onClick = {/*TODO*/},
-                            state = sortState,
-                            modifier = Modifier.size(width = 60.dp, height = 30.dp),
-                        )
-                        Spacer(modifier = Modifier.width(5.dp))
-                        SortFilterButton(
-                            text = "Filter",
-                            onClick = {/*TODO*/},
-                            state = filterState,
-                            modifier = Modifier.size(width = 60.dp, height = 30.dp),
-                        )
-                    }
+                    Spacer(modifier = Modifier.width(5.dp))
+                    SortFilterButton(
+                        text = "Filter",
+                        onClick = {/*TODO*/},
+                        state = filterState,
+                        modifier = Modifier.size(width = 60.dp, height = 30.dp),
+                    )
                 }
             }
         }

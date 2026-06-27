@@ -35,6 +35,14 @@ class NavigationState(
         } else {
             listOf(startRoute, topLevelRoute)
         }
+
+    val title: String
+        get() = when (topLevelRoute) {
+            Route.Track -> "Tracks"
+            Route.Create -> "Create"
+            Route.Library -> "Library"
+            else -> ""
+        }
 }
 
 @Composable

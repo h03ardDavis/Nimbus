@@ -5,17 +5,16 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface Route: NavKey {
-
+    @Serializable
+    data object Library: Route
+    @Serializable
+    data object Create: Route
     @Serializable
     data object Track: Route
 
     @Serializable
-    data object Create: Route
-
-    @Serializable
     data class TodoDetail(val todo: String): Route
 
-    @Serializable
-    data object Library: Route
+
 
 }
