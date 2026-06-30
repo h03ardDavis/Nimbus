@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.R
+import com.roxok.nimbus.media.MediaReader
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.trackScreen.components.SortFilterButton
 import com.roxok.nimbus.ui.screen.trackScreen.data.MainTrackViewModel
@@ -33,7 +34,9 @@ fun TrackScreen() {
     val viewModel = viewModel<MainTrackViewModel>()
     var filterState = viewModel.filterState
     var sortState = viewModel.sortState
+    val trackViewModel = viewModel<MainTrackViewModel>()
     val listState = rememberLazyListState()
+
 
     NimbusTheme(darkTheme = true){
         LazyColumn (
