@@ -13,8 +13,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.roxok.nimbus.data.TrackMetaData
-import com.roxok.nimbus.data.getMetadata
 import com.roxok.nimbus.data.listFolderFiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -43,7 +41,7 @@ class DirectoryViewModel(application: Application) : AndroidViewModel(applicatio
     private val _directoryUri = MutableStateFlow<Uri?>(null)
 
     // Reactive cache for metadata
-    val metadataCache = mutableStateMapOf<Uri, TrackMetaData>()
+   /* val metadataCache = mutableStateMapOf<Uri, TrackMetaData>()
 
     fun loadMetadata(uri: Uri) {
         if (metadataCache.containsKey(uri)) return
@@ -111,5 +109,5 @@ class DirectoryViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun setDirectory(uri: Uri) {
         _directoryUri.value = uri
-    }
+    }*/
 }

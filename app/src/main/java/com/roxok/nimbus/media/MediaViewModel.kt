@@ -13,12 +13,12 @@ class MediaViewModel(
     private val mediaReader: MediaReader
 ): ViewModel() {
 
-    var files by mutableStateOf(listOf<MediaFile>())
+    var files by mutableStateOf(listOf<AudioFile>())
         private set
 
-    init {
+   /* init {
         viewModelScope.launch(Dispatchers.IO) {
-            files = mediaReader.getAllMediaFiles()
+            files = mediaReader.getAllAudioData()
         }
-    }
+    }*/
 }

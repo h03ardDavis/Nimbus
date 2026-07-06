@@ -64,21 +64,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NimbusTheme() {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding)
-                    ) {
-                        items(viewModel.files) {
-                            MediaListItem(
-                                file = it,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                            )
-                        }
-                    }
-                }
+                NimbusApp()
             }
         }
     }

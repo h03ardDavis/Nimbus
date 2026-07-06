@@ -4,14 +4,21 @@ import android.Manifest
 import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.Cursor
+import android.media.MediaMetadataRetriever
+import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
 
 class MediaReader(
     private val context: Context
 ) {
-    fun getAllMediaFiles(): List<MediaFile> {
+    suspend fun getAllAudioData(): Flow<List<AudioFile>> = flow {
         // Not having permission on < 33 makes the app crash
         // when attempting to query
         val skipQuery = if(Build.VERSION.SDK_INT <= 32) {
@@ -22,64 +29,65 @@ class MediaReader(
         } else false
 
         if(skipQuery) {
-            return emptyList()
+            emit(emptyList())
+            return@flow
         }
 
-        val mediaFiles = mutableListOf<MediaFile>()
+        val mediaFiles = mutableListOf<AudioFile>()
+        val queryUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
 
-        val queryUri = if(Build.VERSION.SDK_INT >= 29) {
-            MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
-        } else MediaStore.Files.getContentUri("external")
-
-        val projection = arrayOf(
-            MediaStore.Files.FileColumns._ID,
-            MediaStore.Files.FileColumns.DISPLAY_NAME,
-            MediaStore.Files.FileColumns.MIME_TYPE,
+        val projection: Array<String> = arrayOf(
+            MediaStore.Audio.AudioColumns._ID,
+            MediaStore.Audio.AudioColumns.DISPLAY_NAME,
+            MediaStore.Audio.AudioColumns.ARTIST,
+            MediaStore.Audio.AudioColumns.DURATION,
+            MediaStore.Audio.AudioColumns.TITLE,
+            MediaStore.Audio.AudioColumns.ALBUM_ID,
+            MediaStore.Audio.AudioColumns.TRACK
         )
+        val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
 
         context.contentResolver.query(
             queryUri,
             projection,
-            null,
+            selection,
             null,
             null
         )?.use { cursor ->
-            val idColumn = cursor.getColumnIndexOrThrow(
-                MediaStore.Files.FileColumns._ID
-            )
-            val nameColumn = cursor.getColumnIndexOrThrow(
-                MediaStore.Files.FileColumns.DISPLAY_NAME
-            )
-            val mimeTypeColumn = cursor.getColumnIndexOrThrow(
-                MediaStore.Files.FileColumns.MIME_TYPE
-            )
+            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns._ID )
+            val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME )
+            val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ARTIST)
+            val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
+            val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TITLE)
+            val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ALBUM_ID)
+            val trackColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TRACK)
+
 
             while(cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
-                val name = cursor.getString(nameColumn)
-                val mimeType = cursor.getString(mimeTypeColumn)
+                val contentUri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
 
-                if(name != null && mimeType != null) {
-                    val contentUri = ContentUris.withAppendedId(
-                        queryUri,
-                        id
-                    )
-                    val mediaType = when {
-                        mimeType.startsWith("audio/") -> MediaType.AUDIO
-                        else -> MediaType.AUDIO
-                    }
-
-                    mediaFiles.add(
-                        MediaFile(
-                            uri = contentUri,
-                            name = name,
-                            type = mediaType
-                        )
-                    )
-                }
+                mediaFiles += AudioFile(
+                    id = id,
+                    uri = contentUri,
+                    displayName = cursor.getString(nameColumn),
+                    artist = cursor.getString(artistColumn),
+                    duration = cursor.getInt(durationColumn),
+                    title = cursor.getString(titleColumn),
+                    albumId = cursor.getInt(albumIdColumn),
+                    trackNumber = cursor.getInt(trackColumn),
+                    albumArt = getAlbumArt(context, contentUri)
+                )
             }
         }
 
-        return mediaFiles.toList()
+        emit(mediaFiles)
+    }
+
+    private suspend fun getAlbumArt(context: Context, uri: Uri) : ByteArray? = withContext(
+        Dispatchers.IO) {
+        val mmr = MediaMetadataRetriever()
+        mmr.setDataSource(context, uri)
+        mmr.embeddedPicture
     }
 }

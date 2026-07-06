@@ -26,17 +26,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.roxok.nimbus.R
+import com.roxok.nimbus.media.AudioFile
 import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.ui.screen.settingScreen.data.DirectoryViewModel
 
 @Composable
 fun TrackEntries(
     popMenu: () -> Unit,
-    uri: Uri?,
-    viewModel: DirectoryViewModel,
+    audioFile: AudioFile,
     modifier: Modifier = Modifier
 ){
-    // Trigger metadata load if not cached
+   /* // Trigger metadata load if not cached
     LaunchedEffect(uri) {
         if (uri != null) {
             viewModel.loadMetadata(uri)
@@ -44,26 +44,7 @@ fun TrackEntries(
     }
 
     val metadata = uri?.let { viewModel.metadataCache[it] }
-
-    val albumArt = remember(metadata?.artworkBytes) {
-        metadata?.artworkBytes?.let { bytes ->
-            try {
-                // Optimal decoding for small icons
-                val options = BitmapFactory.Options().apply {
-                    inJustDecodeBounds = true
-                }
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-                
-                // Downsample to roughly 100px (standard for 50dp icon)
-                options.inSampleSize = calculateInSampleSize(options, 100, 100)
-                options.inJustDecodeBounds = false
-                
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-            } catch (_: Exception) {
-                null
-            }
-        }
-    }
+    */
 
     Row(
         modifier = modifier,
@@ -71,15 +52,15 @@ fun TrackEntries(
         verticalAlignment = Alignment.CenterVertically
     ){
         Row(modifier = Modifier.weight(1f)) {
-            if (albumArt != null) {
-                Image(
-                    bitmap = albumArt.asImageBitmap(),
+            if (audioFile.albumArt != null) {
+/*                Image(
+                    bitmap = audioFile.albumArt.asImageBitmap(),
                     contentDescription = "${metadata?.title} Album Cover",
                     modifier = Modifier
                         .size(50.dp)
                         .clip(RoundedCornerShape(16.dp))
                 )
-            } else {
+            } else {*/
                 // Placeholder when no art is found or still loading
                 Image(
                     painter = painterResource(R.drawable.album_cover_placeholder),
@@ -95,13 +76,13 @@ fun TrackEntries(
                 modifier = Modifier.fillMaxHeight()
             ) {
                 Text(
-                    text = metadata?.title ?: "Loading...",
+                    text = audioFile.title ?: "Unknown Title",
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onPrimary,
                     maxLines = 1
                 )
                 Text(
-                    text = metadata?.artist ?: "Unknown Artist",
+                    text = audioFile.artist ?: "Unknown Artist",
                     fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onPrimary
                 )

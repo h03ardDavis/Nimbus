@@ -14,24 +14,24 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun MediaListItem(
-    file: MediaFile,
+    file: AudioFile,
     modifier: Modifier = Modifier
 ){
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ){
-        when(file.type){
+        /*when(file.type){
             MediaType.AUDIO -> Image(
                 painter = painterResource(id = R.drawable.album_cover_placeholder),
                 contentDescription = null,
                 modifier = Modifier.width(100.dp)
             )
-        }
+        }*/
     }
-    Text(
+    /*Text(
         text = "${file.name} - ${file.type}",
         modifier = Modifier
             .padding(16.dp)
-    )
+    )*/
 }
