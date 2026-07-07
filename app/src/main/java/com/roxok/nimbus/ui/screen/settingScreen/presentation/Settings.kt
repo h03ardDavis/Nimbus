@@ -46,8 +46,9 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
-fun SettingPage(onBackClick: () -> Unit) {
-    //val viewModel = viewModel<DirectoryViewModel>()
+fun SettingPage(
+    onBackClick: () -> Unit = {}
+) {
     val listState = rememberLazyListState()
     val context = LocalContext.current
 
@@ -185,5 +186,5 @@ fun Activity.openAppSetting() {
 @Preview
 @Composable
 fun SettingsPreview() {
-    SettingPage {  }
+    SettingPage()
 }

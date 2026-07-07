@@ -43,6 +43,9 @@ class NavigationState(
             Route.Library -> "Library"
             else -> ""
         }
+
+    val currentRoute: NavKey
+        get() = backStacks[topLevelRoute]?.last() ?: topLevelRoute
 }
 
 @Composable
@@ -79,6 +82,7 @@ val serializersConfig = SavedStateConfiguration {
     serializersModule = SerializersModule {
         polymorphic(NavKey::class) {
             subclass(Route.Track::class, Route.Track.serializer())
+            subclass(Route.Settings::class, Route.Settings.serializer())
             subclass(Route.Create::class, Route.Create.serializer())
             subclass(Route.Library::class, Route.Library.serializer())
         }

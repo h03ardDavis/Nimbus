@@ -1,10 +1,9 @@
-package com.roxok.nimbus.media
+package com.roxok.nimbus.ui.screen.trackScreen.data
 
 import android.Manifest
 import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
-import android.database.Cursor
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
@@ -21,14 +20,14 @@ class MediaReader(
     suspend fun getAllAudioData(): Flow<List<AudioFile>> = flow {
         // Not having permission on < 33 makes the app crash
         // when attempting to query
-        val skipQuery = if(Build.VERSION.SDK_INT <= 32) {
+        val skipQuery = if (Build.VERSION.SDK_INT <= 32) {
             ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.READ_EXTERNAL_STORAGE
             ) != PackageManager.PERMISSION_GRANTED
         } else false
 
-        if(skipQuery) {
+        if (skipQuery) {
             emit(emptyList())
             return@flow
         }
@@ -54,18 +53,21 @@ class MediaReader(
             null,
             null
         )?.use { cursor ->
-            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns._ID )
-            val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME )
+            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns._ID)
+            val nameColumn =
+                cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME)
             val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ARTIST)
-            val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
+            val durationColumn =
+                cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
             val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TITLE)
             val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ALBUM_ID)
             val trackColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TRACK)
 
 
-            while(cursor.moveToNext()) {
+            while (cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
-                val contentUri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
+                val contentUri =
+                    ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
 
                 mediaFiles += AudioFile(
                     id = id,
@@ -85,7 +87,8 @@ class MediaReader(
     }
 
     private suspend fun getAlbumArt(context: Context, uri: Uri) : ByteArray? = withContext(
-        Dispatchers.IO) {
+        Dispatchers.IO
+    ) {
         val mmr = MediaMetadataRetriever()
         mmr.setDataSource(context, uri)
         mmr.embeddedPicture

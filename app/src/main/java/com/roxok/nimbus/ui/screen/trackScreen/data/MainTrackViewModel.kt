@@ -6,8 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.roxok.nimbus.media.AudioFile
-import com.roxok.nimbus.media.MediaReader
 import kotlinx.coroutines.launch
 
 class MainTrackViewModel(

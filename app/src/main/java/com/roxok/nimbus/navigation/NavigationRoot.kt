@@ -11,6 +11,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.NavigationEventDispatcher
@@ -18,6 +19,7 @@ import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
+import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
 
@@ -56,20 +58,24 @@ fun NavigationRoot(
             Scaffold(
                 modifier = modifier,
                 topBar = {
-                    TitleTopAppBar(
-                        index = 0,
-                        title = navigationState.title,
-                        onSettingClick = {}
-                    )
+                    if (navigationState.currentRoute != Route.Settings) {
+                        TitleTopAppBar(
+                            index = 0,
+                            title = navigationState.title,
+                            onSettingClick = { navigator.navigate(Route.Settings) }
+                        )
+                    }
                 },
                 bottomBar = {
-                    NimbusNavigationBar(
-                        selectedKey = navigationState.topLevelRoute,
-                        onSelectedKey = {
-                            navigator.navigate(it)
-                        },
-                        modifier = Modifier
-                    )
+                    if (navigationState.currentRoute != Route.Settings) {
+                        NimbusNavigationBar(
+                            selectedKey = navigationState.topLevelRoute,
+                            onSelectedKey = {
+                                navigator.navigate(it)
+                            },
+                            modifier = Modifier
+                        )
+                    }
                 }
             ) { innerPadding ->
                 NavDisplay(
@@ -102,6 +108,11 @@ fun NavigationRoot(
                                         navigator.navigate(Route.TodoDetail(it))
                                     }
                                 )*/
+                            }
+                            entry<Route.Settings>{
+                                SettingPage(
+                                    onBackClick = navigator::goBack
+                                )
                             }
                             /*This would be the album detail
                             entry<Route.TodoDetail> {

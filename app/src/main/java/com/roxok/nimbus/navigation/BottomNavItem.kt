@@ -8,8 +8,8 @@ data class BottomNavItem(
     val title: String,
 )
 val TOP_LEVEL_DESTINATIONS = mapOf(
-    Route.Library to BottomNavItem(icon =
-        R.drawable.music_library, title = "Library"),
-    Route.Track to BottomNavItem(icon = R.drawable.track_icon, title = "Tracks"),
-    Route.Create to BottomNavItem(icon = R.drawable.add, title = "Create")
+    Route.Library to BottomNavItem(icon = R.drawable.music_library, title = "Library"),
+    Route.Create to BottomNavItem(icon = R.drawable.add, title = "Create"),
+    Route.Track to BottomNavItem(icon = R.drawable.track_icon, title = "Tracks")
+
 )
