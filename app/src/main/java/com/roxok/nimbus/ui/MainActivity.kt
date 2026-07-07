@@ -16,7 +16,6 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 
 class MainActivity : ComponentActivity() {
 //TODO workout proper permission
-    //TODO add navigation to setting
     /*private val mediaReader by lazy {
         MediaReader(applicationContext)
     }

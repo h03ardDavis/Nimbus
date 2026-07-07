@@ -46,16 +46,24 @@ fun TrackEntries(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ){
+        //TODO album art will be clickable and sen album Id to album screen
         Row(modifier = Modifier.weight(1f)) {
             if (audioFile.albumArt != null) {
+                Image(
+                    painter = painterResource(R.drawable.album_cover_placeholder),
+                    contentDescription = "Placeholder",
+                    modifier = Modifier
+                        .size(50.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                )
 /*                Image(
                     bitmap = audioFile.albumArt.asImageBitmap(),
                     contentDescription = "${metadata?.title} Album Cover",
                     modifier = Modifier
                         .size(50.dp)
                         .clip(RoundedCornerShape(16.dp))
-                )
-            } else {*/
+                )*/
+            } else {
                 // Placeholder when no art is found or still loading
                 Image(
                     painter = painterResource(R.drawable.album_cover_placeholder),

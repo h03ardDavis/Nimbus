@@ -84,7 +84,7 @@ fun TrackScreen() {
                     popMenu = { /*TODO*/ },
                     audioFile = it,
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .fillMaxWidth().padding(start = 5.dp, bottom = 5.dp)
                 )
             }
         }

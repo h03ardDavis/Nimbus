@@ -3,6 +3,7 @@ package com.roxok.nimbus.navigation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,17 +12,21 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.NavigationEventDispatcher
 import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
 import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
+import com.roxok.nimbus.R
+
 
 //TODO optimize navigation feel slow
 @Composable
@@ -58,13 +63,23 @@ fun NavigationRoot(
             Scaffold(
                 modifier = modifier,
                 topBar = {
-                    if (navigationState.currentRoute != Route.Settings) {
+                    //if (navigationState.currentRoute != Route.Settings) {
                         TitleTopAppBar(
                             index = 0,
-                            title = navigationState.title,
-                            onSettingClick = { navigator.navigate(Route.Settings) }
+                            title = if (navigationState.currentRoute != Route.Settings) navigationState.title else "Settings",
+                            onSettingClick = { navigator.navigate(Route.Settings) },
+                            iconButton = {
+                                if (navigationState.currentRoute == Route.Settings){
+                                    IconButtonComponent(
+                                        onClick = navigator::goBack,
+                                        painter = painterResource(R.drawable.back),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
                         )
-                    }
+                   // }
                 },
                 bottomBar = {
                     if (navigationState.currentRoute != Route.Settings) {
@@ -111,7 +126,7 @@ fun NavigationRoot(
                             }
                             entry<Route.Settings>{
                                 SettingPage(
-                                    onBackClick = navigator::goBack
+                                    //onBackClick = navigator::goBack
                                 )
                             }
                             /*This would be the album detail

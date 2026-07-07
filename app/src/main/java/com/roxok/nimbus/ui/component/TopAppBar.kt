@@ -2,6 +2,7 @@ package com.roxok.nimbus.ui.component
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -22,15 +23,22 @@ import com.roxok.nimbus.R
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
 @Composable
-fun TitleTopAppBar(index: Int, title: String, onSettingClick: () -> Unit){
+fun TitleTopAppBar(index: Int, title: String, onSettingClick: () -> Unit, iconButton: @Composable () -> Unit = {}, onBackClick: () -> Unit = {}){
     TopAppBar(
         title = {
-            Text(
-                text = title,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                letterSpacing = 1.sp
-            )
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically){
+                iconButton()
+                Spacer(
+                    modifier = Modifier.width(5.dp)
+                )
+
+                Text(
+                    text = title,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    letterSpacing = 1.sp
+                )
+            }
         },
         modifier = Modifier.fillMaxWidth(),
         actions = {

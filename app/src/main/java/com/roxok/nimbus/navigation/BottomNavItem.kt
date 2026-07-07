@@ -3,7 +3,7 @@ package com.roxok.nimbus.navigation
 import com.roxok.nimbus.R
 
 data class BottomNavItem(
-    //TODO change to painter
+    //TODO change to painter(I forgot if I had completed this?)
     val icon: Int,
     val title: String,
 )
