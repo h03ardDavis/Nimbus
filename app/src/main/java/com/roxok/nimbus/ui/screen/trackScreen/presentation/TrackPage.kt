@@ -50,19 +50,21 @@ fun TrackScreen() {
     NimbusTheme(darkTheme = true){
         LazyColumn (
             state = listState,
-            modifier = Modifier.
-                fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surface)
                 .border(
                     width = 3.dp,
                     color = MaterialTheme.colorScheme.surface
                 )
         ) {
-            item {
+            stickyHeader {
                 Row(
-                modifier = Modifier
-                    .padding(5.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.surface)
+                        .padding(5.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     SortFilterButton(
                         text = "Sort",

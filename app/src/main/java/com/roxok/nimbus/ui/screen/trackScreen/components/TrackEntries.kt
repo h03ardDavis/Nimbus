@@ -56,13 +56,6 @@ fun TrackEntries(
                         .size(50.dp)
                         .clip(RoundedCornerShape(16.dp))
                 )
-/*                Image(
-                    bitmap = audioFile.albumArt.asImageBitmap(),
-                    contentDescription = "${metadata?.title} Album Cover",
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                )*/
             } else {
                 // Placeholder when no art is found or still loading
                 Image(

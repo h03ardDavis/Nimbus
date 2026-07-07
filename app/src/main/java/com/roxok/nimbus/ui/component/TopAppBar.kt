@@ -51,14 +51,6 @@ fun TitleTopAppBar(index: Int, title: String, onSettingClick: () -> Unit, iconBu
                 tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .size(40.dp)
-                /*.drawBackdrop(
-                    backdrop = backdrop,
-                    shape = { CircleShape },
-                    effects = {
-                        blur(4f.dp.toPx())
-                        lens(16f.dp.toPx(), 32f.dp.toPx())
-                    }
-                )*/
             )
         }, colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface

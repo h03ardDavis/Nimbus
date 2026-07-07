@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,11 +12,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,8 +22,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,7 +66,6 @@ fun SettingPage() {
         ) {
             var checked = permissionsViewModel.externalAccessEnabled
 
-            //var checked = viewModel.folderAccessEnabled
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxWidth()
@@ -97,10 +91,8 @@ fun SettingPage() {
                                 if (checked) {
                                     val permissionsToRequest = permissionsViewModel.permissionsToRequest
                                     multiplePermissionResultLauncher.launch(permissionsToRequest)
-                                   // folderPickerLauncher.launch(null)
                                 }else{
-                                   // viewModel.disableFolderAccess(context)
-                                    
+                                    permissionsViewModel.dismissDialog()
                                 }
                             },
                             colors = SwitchDefaults.colors(
