@@ -62,6 +62,7 @@ dependencies {
     implementation("androidx.navigation3:navigation3-runtime:1.2.0-alpha04")
     implementation("androidx.navigation3:navigation3-ui:1.2.0-alpha04")
     implementation("androidx.lifecycle:lifecycle-viewmodel-navigation3:2.10.0")
+    implementation("io.coil-kt:coil-compose:2.6.0")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

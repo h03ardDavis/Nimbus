@@ -1,7 +1,5 @@
 package com.roxok.nimbus.ui.screen.trackScreen.components
 
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,9 +19,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.roxok.nimbus.R
-import com.roxok.nimbus.ui.screen.trackScreen.data.AudioFile
 import com.roxok.nimbus.ui.component.IconButtonComponent
+import com.roxok.nimbus.ui.screen.trackScreen.data.AudioFile
 
 @Composable
 fun TrackEntries(
@@ -48,24 +47,15 @@ fun TrackEntries(
     ){
         //TODO album art will be clickable and sen album Id to album screen
         Row(modifier = Modifier.weight(1f)) {
-            if (audioFile.albumArt != null) {
-                Image(
-                    painter = painterResource(R.drawable.album_cover_placeholder),
-                    contentDescription = "Placeholder",
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                )
-            } else {
-                // Placeholder when no art is found or still loading
-                Image(
-                    painter = painterResource(R.drawable.album_cover_placeholder),
-                    contentDescription = "Placeholder",
-                    modifier = Modifier
-                        .size(50.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                )
-            }
+            AsyncImage(
+                model = audioFile.albumArt,
+                contentDescription = "${audioFile.title} album art",
+                modifier = Modifier
+                    .size(50.dp)
+                    .clip(RoundedCornerShape(16.dp)),
+                placeholder = painterResource(id = R.drawable.album_cover_placeholder),
+                error = painterResource(id = R.drawable.album_cover_placeholder)
+            )
             Spacer(Modifier.width(5.dp))
             Column(
                 verticalArrangement = Arrangement.Center, 
@@ -91,20 +81,6 @@ fun TrackEntries(
             tint = MaterialTheme.colorScheme.onPrimary
         )
     }
-}
-
-// Helper to calculate scaling factor for Bitmaps
-fun calculateInSampleSize(options: BitmapFactory.Options, reqWidth: Int, reqHeight: Int): Int {
-    val (height: Int, width: Int) = options.outHeight to options.outWidth
-    var inSampleSize = 1
-    if (height > reqHeight || width > reqWidth) {
-        val halfHeight: Int = height / 2
-        val halfWidth: Int = width / 2
-        while (halfHeight / inSampleSize >= reqHeight && halfWidth / inSampleSize >= reqWidth) {
-            inSampleSize *= 2
-        }
-    }
-    return inSampleSize
 }
 
 @Preview
