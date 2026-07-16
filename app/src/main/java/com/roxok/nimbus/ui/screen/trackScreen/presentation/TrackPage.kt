@@ -20,9 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import android.app.Application
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.ui.screen.trackScreen.components.SortFilterButton
 import com.roxok.nimbus.ui.screen.trackScreen.components.TrackEntries
@@ -45,6 +47,7 @@ fun TrackScreen() {
     var sortState = viewModel.sortState
     val trackViewModel = viewModel
     val listState = rememberLazyListState()
+    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
 
 
     NimbusTheme(darkTheme = true){
