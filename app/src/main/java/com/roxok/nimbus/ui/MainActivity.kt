@@ -6,11 +6,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import com.roxok.nimbus.ui.screen.trackScreen.data.MediaReader
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
 
 
@@ -51,6 +51,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NimbusTheme() {
+                val permissionsViewModel = viewModel<PermissionsViewModel>()
+                val context = LocalContext.current
+
+                LaunchedEffect(Unit) {
+                    permissionsViewModel.loadSavedFolderPath(context)
+                }
                 NimbusApp()
             }
         }

@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.component.IconButtonComponent
-import com.roxok.nimbus.ui.screen.trackScreen.data.AudioFile
+import com.roxok.nimbus.data.AudioFile
 
 @Composable
 fun TrackEntries(

@@ -1,4 +1,4 @@
-package com.roxok.nimbus.ui.screen.trackScreen.data
+package com.roxok.nimbus.data
 
 import android.net.Uri
 

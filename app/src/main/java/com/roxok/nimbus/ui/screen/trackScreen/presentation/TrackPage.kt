@@ -45,7 +45,6 @@ fun TrackScreen() {
     )
     var filterState = viewModel.filterState
     var sortState = viewModel.sortState
-    val trackViewModel = viewModel
     val listState = rememberLazyListState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
 
@@ -84,7 +83,7 @@ fun TrackScreen() {
                     )
                 }
             }
-            items(trackViewModel.files) {
+            items(viewModel.files) {
                 TrackEntries(
                     popMenu = { /*TODO*/ },
                     audioFile = it,

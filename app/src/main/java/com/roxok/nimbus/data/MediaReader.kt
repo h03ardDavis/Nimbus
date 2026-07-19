@@ -1,4 +1,4 @@
-package com.roxok.nimbus.ui.screen.trackScreen.data
+package com.roxok.nimbus.data
 
 import android.Manifest
 import android.content.ContentUris
@@ -54,11 +54,9 @@ class MediaReader(
             null
         )?.use { cursor ->
             val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns._ID)
-            val nameColumn =
-                cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME)
+            val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME)
             val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ARTIST)
-            val durationColumn =
-                cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
+            val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
             val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TITLE)
             val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ALBUM_ID)
             val trackColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TRACK)
@@ -82,7 +80,6 @@ class MediaReader(
                 )
             }
         }
-
         emit(mediaFiles)
     }
 
