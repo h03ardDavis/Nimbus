@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import android.app.Application
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
@@ -90,6 +91,9 @@ fun TrackScreen() {
                     modifier = Modifier
                         .fillMaxWidth().padding(start = 5.dp, bottom = 5.dp)
                 )
+            }
+            item {
+                Spacer(modifier = Modifier.height(65.dp))
             }
         }
     }
