@@ -42,7 +42,8 @@ class MediaReader(
             MediaStore.Audio.AudioColumns.DURATION,
             MediaStore.Audio.AudioColumns.TITLE,
             MediaStore.Audio.AudioColumns.ALBUM_ID,
-            MediaStore.Audio.AudioColumns.TRACK
+            MediaStore.Audio.AudioColumns.TRACK,
+            MediaStore.Audio.AudioColumns.DATE_ADDED
         )
         val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
 
@@ -60,7 +61,7 @@ class MediaReader(
             val titleColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TITLE)
             val albumIdColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ALBUM_ID)
             val trackColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.TRACK)
-
+            val dateAddedColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DATE_ADDED)
 
             while (cursor.moveToNext()) {
                 val id = cursor.getLong(idColumn)
@@ -76,7 +77,8 @@ class MediaReader(
                     title = cursor.getString(titleColumn),
                     albumId = cursor.getInt(albumIdColumn),
                     trackNumber = cursor.getInt(trackColumn),
-                    albumArt = getAlbumArt(context, contentUri)
+                    albumArt = getAlbumArt(context, contentUri),
+                    dateAdded = cursor.getLong(dateAddedColumn)
                 )
             }
         }

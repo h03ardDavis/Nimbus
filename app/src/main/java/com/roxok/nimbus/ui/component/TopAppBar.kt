@@ -1,6 +1,5 @@
 package com.roxok.nimbus.ui.component
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,10 +14,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.roxok.nimbus.R
 
 @OptIn(ExperimentalFoundationApi::class,ExperimentalMaterial3Api::class)
@@ -34,9 +30,7 @@ fun TitleTopAppBar(index: Int, title: String, onSettingClick: () -> Unit, iconBu
 
                 Text(
                     text = title,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    letterSpacing = 1.sp
+                    style = MaterialTheme.typography.titleLarge
                 )
             }
         },

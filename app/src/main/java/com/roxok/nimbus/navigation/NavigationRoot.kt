@@ -1,10 +1,13 @@
 package com.roxok.nimbus.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -14,10 +17,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import androidx.navigationevent.NavigationEventDispatcher
@@ -32,6 +33,7 @@ import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import com.roxok.nimbus.R
+import com.roxok.nimbus.ui.theme.CreateButton
 
 
 //TODO optimize navigation feel slow
@@ -41,8 +43,13 @@ fun NavigationRoot(
 ) {
     NimbusTheme() {
         val backgroundColor = MaterialTheme.colorScheme.surface
+        val createBackground = MaterialTheme.colorScheme.primary
         val backdrop = rememberLayerBackdrop {
             drawRect(backgroundColor)
+            drawContent()
+        }
+        val createBackdrop = rememberLayerBackdrop {
+            drawRect(createBackground)
             drawContent()
         }
         val navigationState = rememberNavigationState(
@@ -89,14 +96,16 @@ fun NavigationRoot(
                     )
                     // }
                 },
-                bottomBar = {}
+                bottomBar = {
+                }
             ) { innerPadding ->
                 Box(modifier = modifier.fillMaxSize()) {
                     NavDisplay(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
-                            .layerBackdrop(backdrop),
+                            .layerBackdrop(backdrop)
+                            .layerBackdrop(createBackdrop),
                         onBack = navigator::goBack,
                         entries = navigationState.toEntries(
                             entryProvider {
@@ -140,15 +149,26 @@ fun NavigationRoot(
                         )
                     )
                     if (navigationState.currentRoute != Route.Settings) {
-                        Box(modifier = Modifier.align(Alignment.BottomCenter).padding(5.dp)){
-                            NimbusNavigationBar(
-                                selectedKey = navigationState.topLevelRoute,
-                                onSelectedKey = {
-                                    navigator.navigate(it)
-                                },
-                                backdrop = backdrop,
-                                modifier = Modifier
-                            )
+                        Box(modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .safeContentPadding()
+                            .padding(5.dp)
+                            .fillMaxWidth()){
+                            Row() {
+                                NimbusNavigationBar(
+                                    selectedKey = navigationState.topLevelRoute,
+                                    onSelectedKey = {
+                                        navigator.navigate(it)
+                                    },
+                                    backdrop = backdrop,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(modifier = Modifier.width(5.dp))
+                                CreateButton(
+                                    onClick = {},
+                                    createBackdrop,
+                                )
+                            }
                         }
                     }
                 }

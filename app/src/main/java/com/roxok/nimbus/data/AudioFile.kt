@@ -12,4 +12,5 @@ data class AudioFile(
     val albumId: Int?,
     val trackNumber: Int?,
     var albumArt: ByteArray?,
+    val dateAdded: Long
 )
