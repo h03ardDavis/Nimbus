@@ -1,12 +1,10 @@
 package com.roxok.nimbus.ui.component
 
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.unit.dp
 
 @Composable
 fun IconButtonComponent(
@@ -18,16 +16,7 @@ fun IconButtonComponent(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = Modifier
-            .size(40.dp)
-        /*.drawBackdrop(
-            backdrop = backdrop,
-            shape = { CircleShape },
-            effects = {
-                blur(4f.dp.toPx())
-                lens(16f.dp.toPx(), 32f.dp.toPx())
-            }
-        )*/
+        modifier = modifier
     ) {
         Icon(
             painter = painter,

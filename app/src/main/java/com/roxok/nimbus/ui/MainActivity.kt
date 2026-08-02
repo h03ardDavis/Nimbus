@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
@@ -30,8 +31,8 @@ class MainActivity : ComponentActivity() {
     )*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         val permissions = if(Build.VERSION.SDK_INT >= 33) {
             arrayOf(

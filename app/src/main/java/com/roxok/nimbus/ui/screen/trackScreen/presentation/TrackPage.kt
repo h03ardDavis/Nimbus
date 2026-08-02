@@ -22,6 +22,9 @@ import androidx.compose.ui.unit.dp
 import android.app.Application
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -44,8 +47,8 @@ fun TrackScreen() {
             }
         }
     )
-    var filterState = viewModel.filterState
-    var sortState = viewModel.sortState
+    var sortState by remember {mutableStateOf(viewModel.sortState)}
+    var filterState by remember {mutableStateOf(viewModel.filterState)}
     val listState = rememberLazyListState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
 
@@ -66,22 +69,24 @@ fun TrackScreen() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(MaterialTheme.colorScheme.surface)
-                        .padding(5.dp),
+                        .padding(start = 10.dp, top = 3.dp, bottom = 1.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     SortFilterButton(
                         text = "Sort",
-                        onClick = {/*TODO*/},
-                        state = sortState,
-                        modifier = Modifier.size(width = 60.dp, height = 30.dp),
+                        isSelected = sortState,
+                        onClick = { sortState = !sortState },
+                        modifier = Modifier.size(width = 56.dp, height = 32.dp),
+
                     )
                     Spacer(modifier = Modifier.width(5.dp))
                     SortFilterButton(
                         text = "Filter",
-                        onClick = {/*TODO*/},
-                        state = filterState,
-                        modifier = Modifier.size(width = 60.dp, height = 30.dp),
-                    )
+                        isSelected = filterState,
+                        onClick = { filterState = !filterState},
+                        modifier = Modifier.size(width = 56.dp, height = 32.dp),
+
+                        )
                 }
             }
             items(viewModel.files) {
@@ -89,11 +94,11 @@ fun TrackScreen() {
                     popMenu = { /*TODO*/ },
                     audioFile = it,
                     modifier = Modifier
-                        .fillMaxWidth().padding(start = 5.dp, bottom = 5.dp)
+                        .fillMaxWidth().height(60.dp)
                 )
             }
             item {
-                Spacer(modifier = Modifier.height(65.dp))
+                Spacer(modifier = Modifier.height(130.dp))
             }
         }
     }

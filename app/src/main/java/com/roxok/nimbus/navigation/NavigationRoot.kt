@@ -1,12 +1,19 @@
 package com.roxok.nimbus.navigation
 
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,7 +40,9 @@ import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import com.roxok.nimbus.R
-import com.roxok.nimbus.ui.theme.CreateButton
+import com.roxok.nimbus.ui.component.ControlCenter
+import com.roxok.nimbus.ui.component.CreateButton
+import com.roxok.nimbus.ui.component.MediaControl
 
 
 //TODO optimize navigation feel slow
@@ -42,14 +51,9 @@ fun NavigationRoot(
     modifier: Modifier = Modifier
 ) {
     NimbusTheme() {
-        val backgroundColor = MaterialTheme.colorScheme.surface
-        val createBackground = MaterialTheme.colorScheme.primary
+        val background = MaterialTheme.colorScheme.surface
         val backdrop = rememberLayerBackdrop {
-            drawRect(backgroundColor)
-            drawContent()
-        }
-        val createBackdrop = rememberLayerBackdrop {
-            drawRect(createBackground)
+            drawRect(background)
             drawContent()
         }
         val navigationState = rememberNavigationState(
@@ -76,98 +80,123 @@ fun NavigationRoot(
 
         CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides dispatcherOwner) {
             Scaffold(
+                contentWindowInsets = WindowInsets(0.dp),
                 modifier = modifier,
                 topBar = {
-                    //if (navigationState.currentRoute != Route.Settings) {
                     TitleTopAppBar(
-                        index = 0,
-                        title = if (navigationState.currentRoute != Route.Settings) navigationState.title else "Settings",
-                        onSettingClick = { navigator.navigate(Route.Settings) },
+                        title = navigationState.title,
                         iconButton = {
-                            if (navigationState.currentRoute == Route.Settings) {
+                            if (navigationState.currentRoute !in TOP_LEVEL_DESTINATIONS) {
                                 IconButtonComponent(
                                     onClick = navigator::goBack,
                                     painter = painterResource(R.drawable.back),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurface
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .offset((-13).dp)
+                                        .height(30.dp)
+                                )
+                            }
+                        },
+                        actionButton = {
+                            if (navigationState.currentRoute in TOP_LEVEL_DESTINATIONS) {
+                                IconButtonComponent(
+                                    onClick = { navigator.navigate(Route.Settings) },
+                                    painter = painterResource(R.drawable.more_vert),
+                                    contentDescription = "Setting",
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier
+                                        .size(40.dp)
                                 )
                             }
                         }
                     )
-                    // }
                 },
                 bottomBar = {
                 }
             ) { innerPadding ->
-                Box(modifier = modifier.fillMaxSize()) {
-                    NavDisplay(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding)
-                            .layerBackdrop(backdrop)
-                            .layerBackdrop(createBackdrop),
-                        onBack = navigator::goBack,
-                        entries = navigationState.toEntries(
-                            entryProvider {
-                                entry<Route.Track> {
-                                    TrackScreen(
-                                        /* TODO onTodoClick = {
-                                            navigator.navigate(Route.TodoDetail(it)) convert to open album
-                                        }*/
-                                    )
+                SharedTransitionLayout(){
+                    Box(modifier = modifier.fillMaxSize()) {
+                        NavDisplay(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                                .layerBackdrop(backdrop)
+                                .consumeWindowInsets(innerPadding),
+                            onBack = navigator::goBack,
+                            entries = navigationState.toEntries(
+                                entryProvider {
+                                    entry<Route.Track> {
+                                        TrackScreen(
+                                            /* TODO onTodoClick = {
+                                                navigator.navigate(Route.TodoDetail(it)) convert to open album
+                                            }*/
+                                        )
+                                    }
+                                    entry<Route.Folder> {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxSize(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text("Settings")
+                                        }
+                                    }
+                                    entry<Route.Library> {
+                                        LibraryScreen()
+                                        /*TodoListScreen(
+                                            onTodoClick = {
+                                                navigator.navigate(Route.TodoDetail(it))
+                                            }
+                                        )*/
+                                    }
+                                    entry<Route.Settings> {
+                                        SettingPage(
+                                            //onBackClick = navigator::goBack
+                                        )
+                                    }
+                                    entry<Route.ControlCenter> {
+                                        ControlCenter()
+                                    }
+                                    /*This would be the album detail
+                                    entry<Route.TodoDetail> {
+                                        TodoDetailScreen(
+                                            todo = it.todo
+                                        )
+                                    }*/
+
                                 }
-                                entry<Route.Create> {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text("Settings")
+                            )
+                        )
+                        if (navigationState.currentRoute in TOP_LEVEL_DESTINATIONS) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .safeContentPadding()
+                                    .padding(5.dp)
+                                    .fillMaxWidth()
+                            ) {
+                                Column() {
+                                    MediaControl(
+                                        backdrop,
+                                        onClick = { navigator.navigate(Route.ControlCenter) })
+                                    Row(Modifier.padding(top = 5.dp)) {
+                                        NimbusNavigationBar(
+                                            selectedKey = navigationState.topLevelRoute,
+                                            onSelectedKey = {
+                                                navigator.navigate(it)
+                                            },
+                                            backdrop = backdrop,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Spacer(modifier = Modifier.width(5.dp))
+                                        CreateButton(
+                                            onClick = {},
+                                            backdrop
+                                        )
                                     }
                                 }
-                                entry<Route.Library> {
-                                    LibraryScreen()
-                                    /*TodoListScreen(
-                                        onTodoClick = {
-                                            navigator.navigate(Route.TodoDetail(it))
-                                        }
-                                    )*/
-                                }
-                                entry<Route.Settings> {
-                                    SettingPage(
-                                        //onBackClick = navigator::goBack
-                                    )
-                                }
-                                /*This would be the album detail
-                                entry<Route.TodoDetail> {
-                                    TodoDetailScreen(
-                                        todo = it.todo
-                                    )
-                                }*/
-
-                            }
-                        )
-                    )
-                    if (navigationState.currentRoute != Route.Settings) {
-                        Box(modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .safeContentPadding()
-                            .padding(5.dp)
-                            .fillMaxWidth()){
-                            Row() {
-                                NimbusNavigationBar(
-                                    selectedKey = navigationState.topLevelRoute,
-                                    onSelectedKey = {
-                                        navigator.navigate(it)
-                                    },
-                                    backdrop = backdrop,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                Spacer(modifier = Modifier.width(5.dp))
-                                CreateButton(
-                                    onClick = {},
-                                    createBackdrop,
-                                )
                             }
                         }
                     }

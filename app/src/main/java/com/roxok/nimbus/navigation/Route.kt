@@ -8,13 +8,15 @@ sealed interface Route: NavKey {
     @Serializable
     data object Library: Route
     @Serializable
-    data object Create: Route
+    data object Folder: Route
     @Serializable
     data object Track: Route
 
     @Serializable
     data class TodoDetail(val todo: String): Route
 
+    @Serializable
+    data object ControlCenter : Route
     @Serializable
     data object Settings: Route
 }

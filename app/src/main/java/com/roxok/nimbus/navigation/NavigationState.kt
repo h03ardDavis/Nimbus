@@ -21,6 +21,7 @@ import kotlinx.serialization.PolymorphicSerializer
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import kotlinx.serialization.modules.subclass
 
 class NavigationState(
     val startRoute: NavKey,
@@ -37,10 +38,11 @@ class NavigationState(
         }
 
     val title: String
-        get() = when (topLevelRoute) {
-            Route.Track -> "Tracks"
-            Route.Create -> "Create"
-            Route.Library -> "Library"
+        get() = when (currentRoute) {
+            Route.Track -> "TRACKS"
+            Route.Folder -> "FOLDERS"
+            Route.Library -> "LIBRARY"
+            Route.Settings -> "SETTINGS"
             else -> ""
         }
 
@@ -83,8 +85,9 @@ val serializersConfig = SavedStateConfiguration {
         polymorphic(NavKey::class) {
             subclass(Route.Track::class, Route.Track.serializer())
             subclass(Route.Settings::class, Route.Settings.serializer())
-            subclass(Route.Create::class, Route.Create.serializer())
+            subclass(Route.Folder::class, Route.Folder.serializer())
             subclass(Route.Library::class, Route.Library.serializer())
+            subclass(Route.ControlCenter::class, Route.ControlCenter.serializer())
         }
     }
 }

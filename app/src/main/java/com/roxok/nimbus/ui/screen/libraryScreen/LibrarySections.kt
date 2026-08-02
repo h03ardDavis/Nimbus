@@ -40,7 +40,7 @@ fun LibrarySection(
     val listState = rememberLazyListState()
     val displayedFiles = remember(audioFile) { audioFile.take(limit) }
 
-    Column(modifier = Modifier.padding(5.dp)){
+    Column(modifier = Modifier.padding(10.dp)){
         Text(text = header, color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(5.dp))
         LazyRow(state = listState) {

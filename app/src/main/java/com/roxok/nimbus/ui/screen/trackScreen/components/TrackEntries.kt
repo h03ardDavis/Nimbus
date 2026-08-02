@@ -1,5 +1,7 @@
 package com.roxok.nimbus.ui.screen.trackScreen.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,18 +44,23 @@ fun TrackEntries(
     */
 
     Row(
-        modifier = modifier,
+        modifier = modifier.clickable{},
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ){
         //TODO album art will be clickable and sen album Id to album screen
-        Row(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Spacer(Modifier.width(10.dp))
             AsyncImage(
                 model = audioFile.albumArt,
                 contentDescription = "${audioFile.title} album art",
                 modifier = Modifier
                     .size(50.dp)
-                    .clip(RoundedCornerShape(16.dp)),
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable{},
                 placeholder = painterResource(id = R.drawable.album_cover_placeholder),
                 error = painterResource(id = R.drawable.album_cover_placeholder)
             )
@@ -65,6 +73,7 @@ fun TrackEntries(
                     text = audioFile.title ?: "Unknown Title",
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onPrimary,
+                    fontSize = 16.sp,
                     maxLines = 1
                 )
                 Text(
@@ -78,7 +87,8 @@ fun TrackEntries(
             onClick = popMenu,
             painter = painterResource(R.drawable.more_vert),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimary
+            tint = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.background(color = Color.Transparent)
         )
     }
 }

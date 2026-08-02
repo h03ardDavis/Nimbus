@@ -1,36 +1,26 @@
 package com.roxok.nimbus.navigation
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
-import androidx.navigation3.runtime.NavKey
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.NavKey
 import com.kyant.backdrop.backdrops.LayerBackdrop
-import com.kyant.backdrop.backdrops.rememberBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
-import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.theme.NimbusTheme
 
 @Composable
@@ -66,12 +56,25 @@ fun NimbusNavigationBar(
                         icon = {
                             Icon(
                                 painter = painterResource(id = data.icon),
+                                modifier = Modifier.size(25.dp),
                                 contentDescription = data.title
                             )
                         },
                         label = {
-                            Text(text = data.title)
-                        }
+                            Text(
+                                text = data.title,
+                            )
+                        },
+                        colors =  NavigationBarItemDefaults.colors(
+
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            unselectedIconColor = Color.White,
+
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            unselectedTextColor = Color.White,
+
+                            indicatorColor = Color.Transparent
+                        )
                     )
                 }
             }
