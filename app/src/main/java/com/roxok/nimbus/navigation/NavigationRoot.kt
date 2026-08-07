@@ -33,24 +33,24 @@ import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.roxok.nimbus.R
+import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenter
+import com.roxok.nimbus.ui.component.CreateButton
 import com.roxok.nimbus.ui.component.IconButtonComponent
+import com.roxok.nimbus.ui.component.MediaControl
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
 import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
-import com.roxok.nimbus.R
-import com.roxok.nimbus.ui.component.ControlCenter
-import com.roxok.nimbus.ui.component.CreateButton
-import com.roxok.nimbus.ui.component.MediaControl
 
 
 //TODO optimize navigation feel slow
 @Composable
 fun NavigationRoot(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
-    NimbusTheme() {
+    NimbusTheme {
         val background = MaterialTheme.colorScheme.surface
         val backdrop = rememberLayerBackdrop {
             drawRect(background)
@@ -130,8 +130,7 @@ fun NavigationRoot(
                                     entry<Route.Track> {
                                         TrackScreen(
                                             /* TODO onTodoClick = {
-                                                navigator.navigate(Route.TodoDetail(it)) convert to open album
-                                            }*/
+                                                navigator.navigate(Route.TodoDetail(it)) convert to open album}*/
                                         )
                                     }
                                     entry<Route.Folder> {
@@ -180,7 +179,10 @@ fun NavigationRoot(
                                 Column() {
                                     MediaControl(
                                         backdrop,
-                                        onClick = { navigator.navigate(Route.ControlCenter) })
+                                        onClick = {
+                                            navigator.navigate(Route.ControlCenter)
+                                        }
+                                    )
                                     Row(Modifier.padding(top = 5.dp)) {
                                         NimbusNavigationBar(
                                             selectedKey = navigationState.topLevelRoute,

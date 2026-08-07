@@ -27,24 +27,17 @@ import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.data.AudioFile
 
+//TODO releases the uri of the file to an external var the passed in as an variable
 @Composable
 fun TrackEntries(
-    popMenu: () -> Unit,
+    id: Int,
     audioFile: AudioFile,
+    onClick : (AudioFile) -> Unit,
+    popMenu: () -> Unit,
     modifier: Modifier = Modifier
 ){
-   /* // Trigger metadata load if not cached
-    LaunchedEffect(uri) {
-        if (uri != null) {
-            viewModel.loadMetadata(uri)
-        }
-    }
-
-    val metadata = uri?.let { viewModel.metadataCache[it] }
-    */
-
     Row(
-        modifier = modifier.clickable{},
+        modifier = modifier.clickable(onClick = {}),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ){

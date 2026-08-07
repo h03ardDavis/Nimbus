@@ -1,5 +1,7 @@
 package com.roxok.nimbus.data
 
+import android.graphics.Bitmap
+import android.media.AudioMetadataMap
 import android.net.Uri
 
 data class AudioFile(
@@ -11,6 +13,23 @@ data class AudioFile(
     val title: String?,
     val albumId: Int?,
     val trackNumber: Int?,
-    var albumArt: ByteArray?,
+    var albumArt: Bitmap?,
     val dateAdded: Long
-)
+){
+    companion object {
+        fun emptyMetadata(): AudioFile{
+            return AudioFile(
+                id = 0L,
+                uri = Uri.EMPTY,
+                displayName = "",
+                artist = "",
+                duration = 0,
+                title = "",
+                albumId = null,
+                trackNumber = null,
+                albumArt = null,
+                dateAdded = 0L
+            )
+        }
+    }
+}

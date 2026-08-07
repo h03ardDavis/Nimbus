@@ -4,18 +4,22 @@ import android.Manifest
 import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
+import jakarta.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
+import dagger.hilt.android.qualifiers.ApplicationContext
 
-class MediaReader(
-    private val context: Context
+class MediaReader @Inject constructor(
+    @ApplicationContext var context: Context
 ) {
     suspend fun getAllAudioData(): Flow<List<AudioFile>> = flow {
         // Not having permission on < 33 makes the app crash
@@ -46,15 +50,16 @@ class MediaReader(
             MediaStore.Audio.AudioColumns.DATE_ADDED
         )
         val selection = "${MediaStore.Audio.Media.IS_MUSIC} != 0"
+        val sortOrder = "${MediaStore.Audio.AudioColumns.DISPLAY_NAME} ASC"
 
         context.contentResolver.query(
             queryUri,
             projection,
             selection,
             null,
-            null
+            sortOrder
         )?.use { cursor ->
-            val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns._ID)
+            val idColumn = cursor.getColumnIndexOrThrow(projection.first())
             val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DISPLAY_NAME)
             val artistColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.ARTIST)
             val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DURATION)
@@ -85,11 +90,23 @@ class MediaReader(
         emit(mediaFiles)
     }
 
-    private suspend fun getAlbumArt(context: Context, uri: Uri) : ByteArray? = withContext(
+    private suspend fun getAlbumArt(context: Context, uri: Uri) : Bitmap? = withContext(
         Dispatchers.IO
     ) {
         val mmr = MediaMetadataRetriever()
         mmr.setDataSource(context, uri)
-        mmr.embeddedPicture
+        val bitmap: Bitmap? = try{
+            val data = mmr.embeddedPicture
+            if(data != null){
+                BitmapFactory.decodeByteArray(data, 0, data.size)
+            }else{
+                null
+            }
+        }catch(exp: Exception){
+            null
+        }finally {
+            mmr.release()
+        }
+        return@withContext bitmap
     }
 }

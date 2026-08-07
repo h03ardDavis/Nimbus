@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import android.app.Application
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -89,10 +90,12 @@ fun TrackScreen() {
                         )
                 }
             }
-            items(viewModel.files) {
+            itemsIndexed(viewModel.files) { index, file ->
                 TrackEntries(
+                    id = index,
+                    audioFile = file,
+                    onClick = {},
                     popMenu = { /*TODO*/ },
-                    audioFile = it,
                     modifier = Modifier
                         .fillMaxWidth().height(60.dp)
                 )
