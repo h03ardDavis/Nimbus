@@ -1,14 +1,17 @@
 package com.roxok.nimbus.data
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.net.Uri
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
-class AudioFileRepository(context: Context) {
-
-    private val mediaReader = MediaReader(context)
+interface AudioFileRepository {
 
 
-    suspend fun fetchAudioFile() : Flow<List<AudioFile>>{
-        return mediaReader.getAllAudioData()
-    }
+    suspend fun fetchAudioFile() : Flow<List<AudioFile>>
+
+
+    suspend fun getAlbumArt(context: Context, uri: Uri) : Bitmap?
 }

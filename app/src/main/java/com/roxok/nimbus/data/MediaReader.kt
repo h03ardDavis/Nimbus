@@ -90,7 +90,7 @@ class MediaReader @Inject constructor(
         emit(mediaFiles)
     }
 
-    private suspend fun getAlbumArt(context: Context, uri: Uri) : Bitmap? = withContext(
+    suspend fun getAlbumArt(context: Context, uri: Uri) : Bitmap? = withContext(
         Dispatchers.IO
     ) {
         val mmr = MediaMetadataRetriever()

@@ -8,7 +8,7 @@ data class AudioFile(
     val id: Long,
     val uri: Uri,
     val displayName: String,
-    val artist: String?,
+    val artist: String,
     val duration: Int,
     val title: String?,
     val albumId: Int?,

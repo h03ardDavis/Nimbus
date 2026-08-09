@@ -6,15 +6,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.roxok.nimbus.ui.screen.playerScreen.data.PlayerViewModel
 import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 //TODO workout proper permission
     /*private val mediaReader by lazy {
@@ -33,6 +36,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
+
+        val playerViewModel by viewModels<PlayerViewModel>()
 
         val permissions = if(Build.VERSION.SDK_INT >= 33) {
             arrayOf(
