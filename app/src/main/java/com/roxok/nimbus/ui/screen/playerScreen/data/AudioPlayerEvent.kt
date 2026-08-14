@@ -6,7 +6,8 @@ import com.roxok.nimbus.data.AudioFile
 sealed class AudioPlayerEvent {
     data class InitAudio(
         val audio: AudioFile,
-        val context: Context
+        val context: Context,
+        val onAudioInitialized: () -> Unit
     ): AudioPlayerEvent()
 
     data class Seek( val position: Float): AudioPlayerEvent()

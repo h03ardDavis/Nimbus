@@ -19,39 +19,43 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import android.app.Application
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.roxok.nimbus.ui.screen.playerScreen.data.AudioPlayerEvent
+import com.roxok.nimbus.ui.screen.playerScreen.data.PlayerViewModel
 import com.roxok.nimbus.ui.screen.trackScreen.components.SortFilterButton
 import com.roxok.nimbus.ui.screen.trackScreen.components.TrackEntries
-import com.roxok.nimbus.ui.screen.trackScreen.data.MainTrackViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
+import kotlinx.coroutines.launch
+
 
 @OptIn(ExperimentalFoundationApi::class)
 @Preview
 @Composable
 fun TrackScreen() {
     val context = LocalContext.current
-    val viewModel = viewModel<MainTrackViewModel>(
-        factory = object : ViewModelProvider.Factory {
+   /* val viewModel = viewModel<MainTrackViewModel>(
+       factory = object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MainTrackViewModel(context.applicationContext as Application) as T
             }
         }
-    )
-    var sortState by remember {mutableStateOf(viewModel.sortState)}
-    var filterState by remember {mutableStateOf(viewModel.filterState)}
+    )*/
+    var sortState by remember {mutableStateOf(false)}
+    var filterState by remember {mutableStateOf(false)}
     val listState = rememberLazyListState()
-    val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
+    //val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
+
+    val playerViewModel: PlayerViewModel = hiltViewModel()
+    val state = playerViewModel.state
+    val scope = rememberCoroutineScope()
+
 
 
     NimbusTheme(darkTheme = true){
@@ -90,7 +94,7 @@ fun TrackScreen() {
                         )
                 }
             }
-            itemsIndexed(viewModel.files) { index, file ->
+           /* itemsIndexed(viewModel.files) { index, file ->
                 TrackEntries(
                     id = index,
                     audioFile = file,
@@ -99,7 +103,33 @@ fun TrackScreen() {
                     modifier = Modifier
                         .fillMaxWidth().height(60.dp)
                 )
+            }*/
+
+            items(playerViewModel.state.audios){ file ->
+                TrackEntries(
+                    audioFile = file,
+                    selected = file.id == state.selectedAudio.id,
+                    onClick = {
+                        scope.launch {
+                            playerViewModel.onEvent(event = AudioPlayerEvent.Stop)
+                            playerViewModel.onEvent(event = AudioPlayerEvent.InitAudio(
+                                audio = it,
+                                context = context,
+                                onAudioInitialized =  {
+                                    playerViewModel.onEvent(event = AudioPlayerEvent.Play)
+                                }
+                            ))
+                        }
+                    },
+                    popMenu = {},
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(60.dp)
+
+                )
+
             }
+
             item {
                 Spacer(modifier = Modifier.height(130.dp))
             }

@@ -18,7 +18,10 @@ class MainTrackViewModel(
     application: Application
 ): AndroidViewModel(application) {
 
-    val audioFileRepository : AudioFileRepository = AudioFileRepository(application)
+    val audioFileRepository : AudioFileRepository // =AudioFileRepository(application)
+        get() {
+            TODO()
+        }
 
     var filterState by mutableStateOf(false)
         private set

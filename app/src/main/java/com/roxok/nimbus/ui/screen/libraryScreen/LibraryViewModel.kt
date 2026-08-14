@@ -18,7 +18,10 @@ import kotlinx.coroutines.launch
 class LibraryViewModel (
     application: Application
 ): AndroidViewModel(application) {
-    val audioFileRepository : AudioFileRepository = AudioFileRepository(application)
+    val audioFileRepository : AudioFileRepository // = AudioFileRepository(application)
+        get() {
+            TODO()
+        }
 
     var files by mutableStateOf<List<AudioFile>>(emptyList())
         private set

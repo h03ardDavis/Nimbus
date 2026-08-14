@@ -24,7 +24,7 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 @Preview
 @Composable
 fun LibraryScreen() {
-    val context = LocalContext.current
+    /*val context = LocalContext.current
     val viewModel: LibraryViewModel = viewModel(
         factory = object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -52,5 +52,5 @@ fun LibraryScreen() {
             }
 
         }
-    }
+    }*/
 }

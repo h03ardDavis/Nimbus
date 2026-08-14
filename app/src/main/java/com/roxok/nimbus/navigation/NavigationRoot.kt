@@ -79,7 +79,7 @@ fun NavigationRoot(
         }
 
         CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides dispatcherOwner) {
-            Scaffold(
+            Scaffold(//TODO delete scaffold and use box with insets
                 contentWindowInsets = WindowInsets(0.dp),
                 modifier = modifier,
                 topBar = {
@@ -156,7 +156,7 @@ fun NavigationRoot(
                                         )
                                     }
                                     entry<Route.ControlCenter> {
-                                        ControlCenter()
+                                        //ControlCenter()
                                     }
                                     /*This would be the album detail
                                     entry<Route.TodoDetail> {

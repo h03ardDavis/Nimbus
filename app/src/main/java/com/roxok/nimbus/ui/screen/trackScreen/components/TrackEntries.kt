@@ -30,14 +30,14 @@ import com.roxok.nimbus.data.AudioFile
 //TODO releases the uri of the file to an external var the passed in as an variable
 @Composable
 fun TrackEntries(
-    id: Int,
     audioFile: AudioFile,
+    selected: Boolean,
     onClick : (AudioFile) -> Unit,
     popMenu: () -> Unit,
     modifier: Modifier = Modifier
 ){
     Row(
-        modifier = modifier.clickable(onClick = {}),
+        modifier = modifier.clickable(onClick = { onClick(audioFile) }),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ){

@@ -2,17 +2,15 @@ package com.roxok.nimbus.ui.screen.playerScreen.data
 
 import android.content.Context
 import android.media.MediaPlayer
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.util.copy
 import com.roxok.nimbus.data.AudioFile
 import com.roxok.nimbus.data.AudioFileRepository
 import jakarta.inject.Inject
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -25,17 +23,23 @@ class PlayerViewModel @Inject constructor(
 ): ViewModel() {
     private var _player: MediaPlayer? = null
 
+    private var _state by mutableStateOf(AudioPlayerState())
+    val state: AudioPlayerState
+        get() = _state
+
+
     init {
         loadMedias()
     }
 
     fun onEvent(event: AudioPlayerEvent){
         when(event){
+
             is AudioPlayerEvent.InitAudio -> initAudio(
                 context = event.context,
-                audio = event.audio
+                audio = event.audio,
+                onAudioInitialized = event.onAudioInitialized,
             )
-
             is AudioPlayerEvent.Seek -> seek(position = event.position)
             is AudioPlayerEvent.LoadMedias -> loadMedias()
             is AudioPlayerEvent.Pause -> pause()
@@ -46,22 +50,17 @@ class PlayerViewModel @Inject constructor(
 
         }
     }
-    private val _state = MutableStateFlow(AudioPlayerState())
-    val state = _state.asStateFlow()
-
 
     private fun loadMedias() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
+            _state = _state.copy(isLoading = true )
             val audios = withContext(Dispatchers.IO) {
                 prepareAudios()
             }
-            _state.update {
-                it.copy(
+            _state = _state.copy(
                     audios = audios,
                     isLoading = false
-                )
-            }
+            )
         }
     }
     private suspend fun prepareAudios(): List<AudioFile> {
@@ -76,33 +75,40 @@ class PlayerViewModel @Inject constructor(
         }
     }
 
-    private fun initAudio(audio: AudioFile, context: Context) {
+    private fun initAudio(audio: AudioFile, context: Context, onAudioInitialized: () -> Unit) {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
+            _state = _state.copy(isLoading = true)
             delay(800)
 
             val albumArt = repository.getAlbumArt(
                 context = context,
                 uri = audio.uri
             )
-            _state.update { it.copy(selectedAudio = audio.copy(albumArt = albumArt)) }
+
+            _state = _state.copy(selectedAudio = audio.copy(albumArt = albumArt))
+
             _player = MediaPlayer().apply {
                 setDataSource(context, audio.uri)
                 prepare()
             }
-            _state.update { it.copy(isLoading = true) }
+            _player?.setOnPreparedListener {
+                onAudioInitialized()
+            }
+
+            _state =_state.copy(isLoading = false)
 
         }
 
     }
 
     private fun play() {
-        _state.update { it.copy(isLoading = true) }
+        _state = _state.copy(isPlaying = true)
         _player?.start()
     }
 
     private fun pause() {
-        _state.update { it.copy(isLoading = false) }
+        _state = _state.copy(isPlaying = false)
+
         _player?.pause()
     }
 
@@ -110,11 +116,11 @@ class PlayerViewModel @Inject constructor(
         _player?.stop()
         _player?.reset()
         _player?.release()
-        _state.update { it.copy(isPlaying = false) }
+        _state = _state.copy(isPlaying = false)
         _player = null
     }
 
     private fun seek(position: Float) {
-        _player?.seekTo((position.toInt()))
+        _player?.run { seekTo((position.toInt())) }
     }
 }
