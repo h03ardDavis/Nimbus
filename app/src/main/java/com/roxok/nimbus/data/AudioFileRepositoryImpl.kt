@@ -9,8 +9,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import com.roxok.nimbus.data.MediaReader
 
-class AudioFileRepositoryImpl @Inject constructor(
-    private val mediaReader: MediaReader,
+class AudioFileRepositoryImpl(
+    private val context: Context,
+    private val mediaReader: MediaReader = MediaReader(context)
 ): AudioFileRepository {
 
     override suspend fun fetchAudioFile(): Flow<List<AudioFile>>{

@@ -1,7 +1,6 @@
-package com.roxok.nimbus.ui.screen.playerScreen.data
+package com.roxok.nimbus.data
 
 import android.content.Context
-import com.roxok.nimbus.data.AudioFile
 
 sealed class AudioPlayerEvent {
     data class InitAudio(
@@ -10,7 +9,7 @@ sealed class AudioPlayerEvent {
         val onAudioInitialized: () -> Unit
     ): AudioPlayerEvent()
 
-    data class Seek( val position: Float): AudioPlayerEvent()
+    data class Seek(val position: Float): AudioPlayerEvent()
 
     object Play: AudioPlayerEvent()
     object Pause: AudioPlayerEvent()

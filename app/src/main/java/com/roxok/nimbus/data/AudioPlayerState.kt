@@ -1,6 +1,4 @@
-package com.roxok.nimbus.ui.screen.playerScreen.data
-
-import com.roxok.nimbus.data.AudioFile
+package com.roxok.nimbus.data
 
 data class AudioPlayerState (
     val isLoading: Boolean = false,

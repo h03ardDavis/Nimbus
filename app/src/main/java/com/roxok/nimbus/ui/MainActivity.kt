@@ -5,20 +5,14 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.roxok.nimbus.ui.screen.playerScreen.data.AudioPlayerEvent
-import com.roxok.nimbus.ui.screen.playerScreen.data.PlayerViewModel
 import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -40,8 +34,6 @@ class MainActivity : ComponentActivity() {
         WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
 
-        val playerViewModel by viewModels<PlayerViewModel>()
-        val state = playerViewModel.state
         val permissions = if(Build.VERSION.SDK_INT >= 33) {
             arrayOf(
                 Manifest.permission.READ_MEDIA_AUDIO,
@@ -65,9 +57,6 @@ class MainActivity : ComponentActivity() {
 
                 LaunchedEffect(Unit) {
                     permissionsViewModel.loadSavedFolderPath(context)
-                    if (state.audios.isEmpty()) {
-                        playerViewModel.onEvent(event = AudioPlayerEvent.LoadMedias)
-                    }
                 }
                 NimbusApp()
             }

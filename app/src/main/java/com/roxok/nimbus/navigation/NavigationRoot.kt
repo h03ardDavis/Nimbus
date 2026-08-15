@@ -156,7 +156,7 @@ fun NavigationRoot(
                                         )
                                     }
                                     entry<Route.ControlCenter> {
-                                        //ControlCenter()
+                                        ControlCenter()
                                     }
                                     /*This would be the album detail
                                     entry<Route.TodoDetail> {

@@ -1,5 +1,6 @@
 package com.roxok.nimbus.ui.screen.trackScreen.presentation
 
+import android.app.Application
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,11 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.roxok.nimbus.ui.screen.playerScreen.data.AudioPlayerEvent
-import com.roxok.nimbus.ui.screen.playerScreen.data.PlayerViewModel
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.roxok.nimbus.data.AudioPlayerEvent
 import com.roxok.nimbus.ui.screen.trackScreen.components.SortFilterButton
 import com.roxok.nimbus.ui.screen.trackScreen.components.TrackEntries
+import com.roxok.nimbus.ui.screen.trackScreen.data.MainTrackViewModel
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import kotlinx.coroutines.launch
 
@@ -40,20 +43,18 @@ import kotlinx.coroutines.launch
 @Composable
 fun TrackScreen() {
     val context = LocalContext.current
-   /* val viewModel = viewModel<MainTrackViewModel>(
+    val viewModel = viewModel<MainTrackViewModel>(
        factory = object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return MainTrackViewModel(context.applicationContext as Application) as T
             }
         }
-    )*/
-    var sortState by remember {mutableStateOf(false)}
-    var filterState by remember {mutableStateOf(false)}
+    )
+    var sortState by remember {mutableStateOf(viewModel.sortState)}
+    var filterState by remember {mutableStateOf(viewModel.filterState)}
     val listState = rememberLazyListState()
     //val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
-
-    val playerViewModel: PlayerViewModel = hiltViewModel()
-    val state = playerViewModel.state
+    val state = viewModel.state
     val scope = rememberCoroutineScope()
 
 
@@ -105,18 +106,18 @@ fun TrackScreen() {
                 )
             }*/
 
-            items(playerViewModel.state.audios){ file ->
+            items(viewModel.state.audios){ file ->
                 TrackEntries(
                     audioFile = file,
                     selected = file.id == state.selectedAudio.id,
                     onClick = {
                         scope.launch {
-                            playerViewModel.onEvent(event = AudioPlayerEvent.Stop)
-                            playerViewModel.onEvent(event = AudioPlayerEvent.InitAudio(
+                            viewModel.onEvent(event = AudioPlayerEvent.Stop)
+                            viewModel.onEvent(event = AudioPlayerEvent.InitAudio(
                                 audio = it,
                                 context = context,
                                 onAudioInitialized =  {
-                                    playerViewModel.onEvent(event = AudioPlayerEvent.Play)
+                                    viewModel.onEvent(event = AudioPlayerEvent.Play)
                                 }
                             ))
                         }
