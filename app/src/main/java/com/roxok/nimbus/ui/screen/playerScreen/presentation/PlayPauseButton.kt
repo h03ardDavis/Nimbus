@@ -6,6 +6,9 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -30,7 +33,9 @@ fun PlayPauseButton(
 ) {
     Box(
         modifier = modifier
-            .clip(shape = RoundedCornerShape(size = 100.dp))
+
+            .clip(shape = CircleShape)
+            .requiredSize(54.dp)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 enabled = true,
@@ -42,7 +47,7 @@ fun PlayPauseButton(
     ){
         Icon(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            painter = painterResource(id = if (isPlaying) R.drawable.add else R.drawable.back),
+            painter = painterResource(id = if (isPlaying) R.drawable.icons8_play_96 else R.drawable.icons8_pause_96),
             contentDescription = ""
         )
 

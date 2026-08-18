@@ -40,6 +40,7 @@ import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.ui.component.MediaControl
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
+import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenterState
 import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
@@ -156,7 +157,7 @@ fun NavigationRoot(
                                         )
                                     }
                                     entry<Route.ControlCenter> {
-                                        ControlCenter()
+                                        ControlCenterState(null)
                                     }
                                     /*This would be the album detail
                                     entry<Route.TodoDetail> {
