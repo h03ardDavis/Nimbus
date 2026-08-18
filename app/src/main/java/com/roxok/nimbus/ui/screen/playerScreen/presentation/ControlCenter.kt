@@ -35,7 +35,6 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 @Preview
 @Composable
 fun Preview() {
-    val audio: AudioFile? = null
     val scrollState: ScrollState? = null
     ControlCenter(
         scrollState = scrollState,
@@ -46,7 +45,7 @@ fun Preview() {
 @Composable
 fun ControlCenterState(
     scrollState: ScrollState?,
-    viewModel: MainTrackViewModel = viewModel<MainTrackViewModel>()
+    viewModel: MainTrackViewModel
 ) {
     ControlCenter(
         scrollState = scrollState,
@@ -69,26 +68,25 @@ fun ControlCenter(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            state.selectedAudio.albumArt?.let {
-                AsyncImage(
-                    model = it,
-                    contentDescription = "${state.selectedAudio.title} album art",
-                    modifier = Modifier
-                        .size(200.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .clickable {},
-                    placeholder = painterResource(id = R.drawable.album_cover_placeholder),
-                    error = painterResource(id = R.drawable.album_cover_placeholder)
-                )
+            AsyncImage(
+                model =  state.selectedAudio.albumArt,
+                contentDescription = "${state.selectedAudio.title} album art",
+                modifier = Modifier
+                    .size(200.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable {},
+                placeholder = painterResource(id = R.drawable.album_cover_placeholder),
+                error = painterResource(id = R.drawable.album_cover_placeholder)
+            )
+            Spacer(Modifier.height(20.dp))
 
-            }
+            Text(text = state.selectedAudio.title.ifEmpty { "Unknown" }, color = Color.White)
+            Text(text = state.selectedAudio.artist.ifEmpty { "Unknown" }, color = Color.White)
 
-            Text(text = state.selectedAudio.title?: "Unknown", color = Color.White)
-            Text(text = state.selectedAudio.artist, color = Color.White)
             Spacer(Modifier.height(45.dp))
             Row(horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = {}) {
-                    Image(painter = painterResource(R.drawable.add), contentDescription = "Que")
+                    Image(painter = painterResource(R.drawable.add), contentDescription = "Queue")
                 }
                 IconButton(onClick = {}) {
                     Image(

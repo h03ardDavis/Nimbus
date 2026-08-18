@@ -39,17 +39,11 @@ import kotlinx.coroutines.launch
 
 
 @OptIn(ExperimentalFoundationApi::class)
-@Preview
 @Composable
-fun TrackScreen() {
+fun TrackScreen(
+    viewModel: MainTrackViewModel
+) {
     val context = LocalContext.current
-    val viewModel = viewModel<MainTrackViewModel>(
-       factory = object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MainTrackViewModel(context.applicationContext as Application) as T
-            }
-        }
-    )
     var sortState by remember {mutableStateOf(viewModel.sortState)}
     var filterState by remember {mutableStateOf(viewModel.filterState)}
     val listState = rememberLazyListState()

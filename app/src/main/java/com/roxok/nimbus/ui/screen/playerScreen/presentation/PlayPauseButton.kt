@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -33,21 +34,18 @@ fun PlayPauseButton(
 ) {
     Box(
         modifier = modifier
-
-            .clip(shape = CircleShape)
-            .requiredSize(54.dp)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 enabled = true,
                 onClick = {if (isPlaying) onPause() else onPlay()},
                 role = Role.Button
             )
-            .background(MaterialTheme.colorScheme.primary),
+            .background(Color.Transparent),
         contentAlignment = Alignment.Center
     ){
         Icon(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            painter = painterResource(id = if (isPlaying) R.drawable.icons8_play_96 else R.drawable.icons8_pause_96),
+            painter = painterResource(id = if (isPlaying) R.drawable.icons8_pause_96 else R.drawable.icons8_play_96),
             contentDescription = ""
         )
 

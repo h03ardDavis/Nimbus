@@ -10,7 +10,7 @@ data class AudioFile(
     val displayName: String,
     val artist: String,
     val duration: Int,
-    val title: String?,
+    val title: String,
     val albumId: Int?,
     val trackNumber: Int?,
     var albumArt: Bitmap?,

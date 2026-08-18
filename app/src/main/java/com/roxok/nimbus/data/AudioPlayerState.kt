@@ -5,5 +5,4 @@ data class AudioPlayerState (
     val isPlaying: Boolean = false,
     val audios: List<AudioFile> = emptyList(),
     val selectedAudio: AudioFile = AudioFile.emptyMetadata()
-){
-}
+)

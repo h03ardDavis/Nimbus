@@ -33,15 +33,22 @@ import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import android.app.Application
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenter
 import com.roxok.nimbus.ui.component.CreateButton
 import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.ui.component.MediaControl
+import com.roxok.nimbus.ui.component.MediaControlState
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
 import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenterState
 import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
+import com.roxok.nimbus.ui.screen.trackScreen.data.MainTrackViewModel
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
 
@@ -51,6 +58,15 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 fun NavigationRoot(
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    val mainTrackViewModel = viewModel<MainTrackViewModel>(
+        factory = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return MainTrackViewModel(context.applicationContext as Application) as T
+            }
+        }
+    )
+
     NimbusTheme {
         val background = MaterialTheme.colorScheme.surface
         val backdrop = rememberLayerBackdrop {
@@ -130,8 +146,7 @@ fun NavigationRoot(
                                 entryProvider {
                                     entry<Route.Track> {
                                         TrackScreen(
-                                            /* TODO onTodoClick = {
-                                                navigator.navigate(Route.TodoDetail(it)) convert to open album}*/
+                                            viewModel = mainTrackViewModel
                                         )
                                     }
                                     entry<Route.Folder> {
@@ -157,7 +172,10 @@ fun NavigationRoot(
                                         )
                                     }
                                     entry<Route.ControlCenter> {
-                                        ControlCenterState(null)
+                                        ControlCenterState(
+                                            scrollState = null,
+                                            viewModel = mainTrackViewModel
+                                        )
                                     }
                                     /*This would be the album detail
                                     entry<Route.TodoDetail> {
@@ -178,11 +196,12 @@ fun NavigationRoot(
                                     .fillMaxWidth()
                             ) {
                                 Column() {
-                                    MediaControl(
+                                    MediaControlState(
                                         backdrop,
                                         onClick = {
                                             navigator.navigate(Route.ControlCenter)
-                                        }
+                                        },
+                                        viewModel = mainTrackViewModel
                                     )
                                     Row(Modifier.padding(top = 5.dp)) {
                                         NimbusNavigationBar(
