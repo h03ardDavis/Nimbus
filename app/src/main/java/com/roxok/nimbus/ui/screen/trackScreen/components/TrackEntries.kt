@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -26,6 +28,7 @@ import coil.compose.AsyncImage
 import com.roxok.nimbus.R
 import com.roxok.nimbus.ui.component.IconButtonComponent
 import com.roxok.nimbus.data.AudioFile
+import com.roxok.nimbus.ui.theme.NimbusTheme
 
 //TODO releases the uri of the file to an external var the passed in as an variable
 @Composable
@@ -40,7 +43,7 @@ fun TrackEntries(
         modifier = modifier.clickable(onClick = { onClick(audioFile) }),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
-    ){
+    ) {
         //TODO album art will be clickable and sen album Id to album screen
         Row(
             modifier = Modifier.weight(1f),
@@ -53,27 +56,29 @@ fun TrackEntries(
                 modifier = Modifier
                     .size(50.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .clickable{},
-                placeholder = painterResource(id = R.drawable.album_cover_placeholder),
+                    .clickable {},
                 error = painterResource(id = R.drawable.album_cover_placeholder)
             )
             Spacer(Modifier.width(5.dp))
             Column(
-                verticalArrangement = Arrangement.Center, 
+                verticalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxHeight()
             ) {
                 Text(
-                    text = audioFile.title ?: "Unknown Title",
+                    text = audioFile.title,
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onPrimary,
-                    fontSize = 16.sp,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Normal,
                     maxLines = 1
                 )
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    text = audioFile.artist ?: "Unknown Artist",
-                    fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
+                    text = audioFile.artist,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xD7FFFFFF),
+
+                    )
             }
         }
         IconButtonComponent(
@@ -84,10 +89,4 @@ fun TrackEntries(
             modifier = Modifier.background(color = Color.Transparent)
         )
     }
-}
-
-@Preview
-@Composable
-fun PreviewTrackEntry() {
-    Text("Track Entry Preview")
 }

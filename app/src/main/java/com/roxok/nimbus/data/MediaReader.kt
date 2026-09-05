@@ -10,7 +10,9 @@ import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
+import androidx.compose.ui.res.painterResource
 import androidx.core.content.ContextCompat
+import com.roxok.nimbus.R
 import jakarta.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -100,7 +102,7 @@ class MediaReader @Inject constructor(
             if(data != null){
                 BitmapFactory.decodeByteArray(data, 0, data.size)
             }else{
-                null
+                BitmapFactory.decodeResource(context.resources, R.drawable.album_cover_placeholder)
             }
         }catch(exp: Exception){
             null

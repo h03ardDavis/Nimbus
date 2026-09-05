@@ -39,11 +39,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.roxok.nimbus.R
-import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenter
 import com.roxok.nimbus.ui.component.CreateButton
 import com.roxok.nimbus.ui.component.IconButtonComponent
-import com.roxok.nimbus.ui.component.MediaControl
-import com.roxok.nimbus.ui.component.MediaControlState
+import com.roxok.nimbus.ui.screen.playerScreen.presentation.MediaControlState
 import com.roxok.nimbus.ui.component.TitleTopAppBar
 import com.roxok.nimbus.ui.screen.libraryScreen.LibraryScreen
 import com.roxok.nimbus.ui.screen.playerScreen.presentation.ControlCenterState
@@ -129,8 +127,6 @@ fun NavigationRoot(
                             }
                         }
                     )
-                },
-                bottomBar = {
                 }
             ) { innerPadding ->
                 SharedTransitionLayout(){
@@ -197,7 +193,6 @@ fun NavigationRoot(
                             ) {
                                 Column() {
                                     MediaControlState(
-                                        backdrop,
                                         onClick = {
                                             navigator.navigate(Route.ControlCenter)
                                         },

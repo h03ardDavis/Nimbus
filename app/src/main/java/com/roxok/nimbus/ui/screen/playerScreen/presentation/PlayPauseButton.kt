@@ -38,7 +38,8 @@ fun PlayPauseButton(
                 interactionSource = remember { MutableInteractionSource() },
                 enabled = true,
                 onClick = {if (isPlaying) onPause() else onPlay()},
-                role = Role.Button
+                role = Role.Button,
+                indication = null
             )
             .background(Color.Transparent),
         contentAlignment = Alignment.Center

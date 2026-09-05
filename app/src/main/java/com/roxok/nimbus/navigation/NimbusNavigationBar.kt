@@ -1,4 +1,6 @@
 package com.roxok.nimbus.navigation
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -11,10 +13,12 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavKey
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.drawBackdrop
@@ -37,7 +41,10 @@ fun NimbusNavigationBar(
             BottomAppBar(
                 containerColor = Color.Transparent,
                 modifier = Modifier
-                    .drawBackdrop(
+                    .clip(CircleShape)
+                    .border(width = 1.5.dp, color = Color.White, CircleShape)
+                    .background(Color.Black)
+                    /*.drawBackdrop(
                         backdrop = backdrop,
                         shape = { CircleShape },
                         effects = {
@@ -46,7 +53,7 @@ fun NimbusNavigationBar(
                             lens(22f.dp.toPx(), 32f.dp.toPx())
                         },
                         onDrawSurface = { drawRect(color.copy(alpha = 0.5f)) }
-                    )
+                    )*/
                     .height(64f.dp)
             ) {
                 TOP_LEVEL_DESTINATIONS.forEach { (topLevelDestination, data) ->
@@ -63,6 +70,8 @@ fun NimbusNavigationBar(
                         label = {
                             Text(
                                 text = data.title,
+                                fontSize = 12.sp
+
                             )
                         },
                         colors =  NavigationBarItemDefaults.colors(
