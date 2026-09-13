@@ -35,6 +35,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import android.app.Application
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,6 +50,7 @@ import com.roxok.nimbus.ui.screen.settingScreen.presentation.SettingPage
 import com.roxok.nimbus.ui.screen.trackScreen.data.MainTrackViewModel
 import com.roxok.nimbus.ui.screen.trackScreen.presentation.TrackScreen
 import com.roxok.nimbus.ui.theme.NimbusTheme
+import dagger.hilt.android.lifecycle.HiltViewModel
 
 
 //TODO optimize navigation feel slow
@@ -56,14 +58,7 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 fun NavigationRoot(
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    val mainTrackViewModel = viewModel<MainTrackViewModel>(
-        factory = object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MainTrackViewModel(context.applicationContext as Application) as T
-            }
-        }
-    )
+    val mainTrackViewModel: MainTrackViewModel = hiltViewModel()
 
     NimbusTheme {
         val background = MaterialTheme.colorScheme.surface

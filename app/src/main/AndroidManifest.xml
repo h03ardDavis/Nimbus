@@ -10,8 +10,9 @@
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
+        android:name="com.roxok.nimbus.NimbusApp"
         android:windowSoftInputMode="adjustResize"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -20,7 +21,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Nimbus">
         <activity
-            android:name="com.roxok.nimbus.ui.MainActivity"
+            android:name="com.roxok.nimbus.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Nimbus">

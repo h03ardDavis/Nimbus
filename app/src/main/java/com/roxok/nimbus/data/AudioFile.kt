@@ -3,7 +3,9 @@ package com.roxok.nimbus.data
 import android.graphics.Bitmap
 import android.media.AudioMetadataMap
 import android.net.Uri
+import androidx.room.Entity
 
+@Entity
 data class AudioFile(
     val id: Long,
     val uri: Uri,

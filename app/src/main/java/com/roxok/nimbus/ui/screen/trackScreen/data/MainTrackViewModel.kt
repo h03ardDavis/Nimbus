@@ -7,22 +7,27 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roxok.nimbus.data.AudioFile
+import com.roxok.nimbus.data.AudioFileRepository
 import com.roxok.nimbus.data.AudioFileRepositoryImpl
 import com.roxok.nimbus.data.AudioPlayerEvent
 import com.roxok.nimbus.data.AudioPlayerState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
-class MainTrackViewModel(
-    application: Application
-): AndroidViewModel(application) {
+@HiltViewModel
+class MainTrackViewModel @Inject constructor(
+    private val repository: AudioFileRepository
+): ViewModel() {
 
-    val repository : AudioFileRepositoryImpl = AudioFileRepositoryImpl(application)
+    //val repository : AudioFileRepositoryImpl = AudioFileRepositoryImpl(application)
 
     var filterState by mutableStateOf(false)
         private set

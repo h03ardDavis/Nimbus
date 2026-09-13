@@ -1,16 +1,13 @@
-package com.roxok.nimbus.ui
+package com.roxok.nimbus
 
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.roxok.nimbus.ui.screen.settingScreen.data.PermissionsViewModel
+import com.roxok.nimbus.navigation.NavigationRoot
 import com.roxok.nimbus.ui.theme.NimbusTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -52,24 +49,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NimbusTheme() {
-                val permissionsViewModel = viewModel<PermissionsViewModel>()
+                /*val permissionsViewModel = viewModel<PermissionsViewModel>()
                 val context = LocalContext.current
 
                 LaunchedEffect(Unit) {
                     permissionsViewModel.loadSavedFolderPath(context)
-                }
-                NimbusApp()
+                }*/
+                NavigationRoot()
             }
         }
     }
 }
-/*
-@Preview
-@Composable
-fun Preview(){
-    NimbusTheme() {
-        NimbusApp()
-    }
-}*/
-
-

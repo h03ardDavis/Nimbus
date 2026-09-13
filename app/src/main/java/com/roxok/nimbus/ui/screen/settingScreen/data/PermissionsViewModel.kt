@@ -11,13 +11,16 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.text.isNullOrBlank
 
 import com.roxok.nimbus.data.dataStore
 
-class PermissionsViewModel: ViewModel() {
+@HiltViewModel
+class PermissionsViewModel @Inject constructor(): ViewModel() {
     private val statePathKey = stringPreferencesKey("user_preference")
 
     val visiblePermissionDialogQueue = mutableStateListOf<String>()
