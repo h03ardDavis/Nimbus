@@ -63,7 +63,6 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 @Composable
 fun MediaPreview() {
     val backdrop = rememberLayerBackdrop()
-
     MediaControl({},AudioPlayerState(), {},Modifier)
 }
 
