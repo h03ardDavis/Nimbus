@@ -95,13 +95,13 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
         Row(
             modifier = modifier
                 .clickable(onClick = onClick)
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(10.dp))
                 //.border(width = 1.5.dp, color = Color.DarkGray, CircleShape)
                 .background(
                     Brush.horizontalGradient(
                     colors = listOf(
                         backgroundColor,
-                        Color(0xFF121212),
+                        backgroundColor.darken(0.7f),
                     )
                 ))
                /* .drawBackdrop(
@@ -116,7 +116,7 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
                 )*/
                 .fillMaxWidth()
                 .height(64.dp)
-                .padding(start = 7.dp, end = 7.dp),
+                .padding(start = 6.dp, end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -129,7 +129,7 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
                     contentDescription = "${state.selectedAudio.title} album art",
                     modifier = Modifier
                         .size(50.dp)
-                        .clip(CircleShape),
+                        .clip(RoundedCornerShape(5.dp)) ,
                     placeholder = painterResource(id = R.drawable.album_cover_placeholder),
                     error = painterResource(id = R.drawable.album_cover_placeholder)
                 )
@@ -137,19 +137,21 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
                 Column(verticalArrangement = Arrangement.Center) {
                     Text(
                         text = state.selectedAudio.title.ifEmpty { "Unknown" },
+                        fontSize = 17.sp,
                         color = if (backgroundColor.isDark()) Color.White else Color.Black,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
+                        textAlign = TextAlign.Start,
                         style = MaterialTheme.typography.labelMedium,
                         overflow = TextOverflow.Ellipsis,
-                        maxLines = 1
+                        maxLines = 1,
                     )
                     Spacer(Modifier.height(3.dp))
                     Text(
                         text = state.selectedAudio.artist.ifEmpty { "Unknown" },
                         color = if (backgroundColor.isDark()) Color.White else Color.Black ,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelSmall
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -167,4 +169,12 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
             }
         }
     }
+}
+fun Color.darken(factor: Float = 0.7f): Color {
+    return this.copy(
+        red = (this.red * factor).coerceIn(0f, 1f),
+        green = (this.green * factor).coerceIn(0f, 1f),
+        blue = (this.blue * factor).coerceIn(0f, 1f),
+        alpha = this.alpha
+    )
 }

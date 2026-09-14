@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -52,17 +53,17 @@ fun LibrarySection(
                     model = it.albumArt,
                     contentDescription = "${it.title} album art",
                     modifier = Modifier
-                        .size(120.dp)
-                        .clip(RoundedCornerShape(16.dp)),
+                        .clip(RoundedCornerShape(5.dp))
+                        .requiredSize(120.dp),
                     placeholder = painterResource(id = R.drawable.album_cover_placeholder),
                     error = painterResource(id = R.drawable.album_cover_placeholder)
                 )
-                Spacer(Modifier.width(5.dp))
+                Spacer(Modifier.width(10.dp))
             }
             item{
                 Box(
                     modifier = Modifier.size(120.dp)
-                        . clip(RoundedCornerShape(16.dp))
+                        . clip(RoundedCornerShape(5.dp))
                         .background(Color.White)
                 )
             }

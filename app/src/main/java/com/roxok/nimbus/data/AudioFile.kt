@@ -23,10 +23,10 @@ data class AudioFile(
             return AudioFile(
                 id = 0L,
                 uri = Uri.EMPTY,
-                displayName = "",
-                artist = "",
+                displayName = "Unknown",
+                artist = "Unknown",
                 duration = 0,
-                title = "",
+                title = "Unknown",
                 albumId = null,
                 trackNumber = null,
                 albumArt = null,

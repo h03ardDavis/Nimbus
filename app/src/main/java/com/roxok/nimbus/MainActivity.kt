@@ -28,8 +28,9 @@ class MainActivity : ComponentActivity() {
     )*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        WindowCompat.enableEdgeToEdge(window)
         super.onCreate(savedInstanceState)
+        WindowCompat.enableEdgeToEdge(window)
+
 
         val permissions = if(Build.VERSION.SDK_INT >= 33) {
             arrayOf(

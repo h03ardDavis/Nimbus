@@ -119,14 +119,13 @@ fun TrackScreen(
                     popMenu = {},
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(60.dp)
 
                 )
 
             }
 
             item {
-                Spacer(modifier = Modifier.height(130.dp))
+                Spacer(modifier = Modifier.height(140.dp))
             }
         }
     }

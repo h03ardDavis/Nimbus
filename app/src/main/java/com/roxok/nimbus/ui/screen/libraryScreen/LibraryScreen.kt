@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,14 +25,8 @@ import com.roxok.nimbus.ui.theme.NimbusTheme
 @Preview
 @Composable
 fun LibraryScreen() {
-    /*val context = LocalContext.current
-    val viewModel: LibraryViewModel = viewModel(
-        factory = object : ViewModelProvider.Factory {
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return LibraryViewModel(context.applicationContext as Application) as T
-            }
-        }
-    )
+    val context = LocalContext.current
+    val viewModel: LibraryViewModel = hiltViewModel()
     val listState = rememberLazyListState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()//skeleton screen
 
@@ -52,5 +47,5 @@ fun LibraryScreen() {
             }
 
         }
-    }*/
+    }
 }

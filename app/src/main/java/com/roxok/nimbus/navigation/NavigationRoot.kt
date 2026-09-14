@@ -90,7 +90,6 @@ fun NavigationRoot(
 
         CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides dispatcherOwner) {
             Scaffold(//TODO delete scaffold and use box with insets
-                contentWindowInsets = WindowInsets(0.dp),
                 modifier = modifier,
                 topBar = {
                     TitleTopAppBar(
@@ -130,8 +129,7 @@ fun NavigationRoot(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(innerPadding)
-                                .layerBackdrop(backdrop)
-                                .consumeWindowInsets(innerPadding),
+                                .layerBackdrop(backdrop),
                             onBack = navigator::goBack,
                             entries = navigationState.toEntries(
                                 entryProvider {
@@ -146,7 +144,7 @@ fun NavigationRoot(
                                                 .fillMaxSize(),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Text("Settings")
+                                            Text("Folders")
                                         }
                                     }
                                     entry<Route.Library> {
@@ -183,7 +181,7 @@ fun NavigationRoot(
                                 modifier = Modifier
                                     .align(Alignment.BottomCenter)
                                     .safeContentPadding()
-                                    .padding(5.dp)
+                                    .padding(8.dp)
                                     .fillMaxWidth()
                             ) {
                                 Column() {
