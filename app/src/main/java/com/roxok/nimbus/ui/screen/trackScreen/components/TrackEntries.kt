@@ -83,6 +83,7 @@ fun TrackEntries(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Spacer(Modifier.width(10.dp))
+                //TODO want to copy albumart and hold it, in its entry so that is does not reload when scrolling
                 AsyncImage(
                     model = audioFile.albumArt,
                     contentDescription = "${audioFile.title} album art",
