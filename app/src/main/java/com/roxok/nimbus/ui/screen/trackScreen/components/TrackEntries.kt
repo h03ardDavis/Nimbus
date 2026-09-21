@@ -85,7 +85,7 @@ fun TrackEntries(
                 Spacer(Modifier.width(10.dp))
                 //TODO want to copy albumart and hold it, in its entry so that is does not reload when scrolling
                 AsyncImage(
-                    model = audioFile.albumArt,
+                    model = audioFile.albumArtPath ?: audioFile.albumArt,
                     contentDescription = "${audioFile.title} album art",
                     modifier = Modifier
                         .size(60.dp)

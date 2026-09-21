@@ -19,8 +19,24 @@ object AudioModule {
 
     @Provides
     @Singleton
-    fun provideAudio(@ApplicationContext context: Context): AudioFileRepository {
-        return AudioFileRepositoryImpl(context)
+    fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
+        return AppDatabase.getInstance(context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAudioDao(database: AppDatabase): AudioDao {
+        return database.trackDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideAudio(
+        @ApplicationContext context: Context,
+        mediaReader: MediaReader,
+        audioDao: AudioDao
+    ): AudioFileRepository {
+        return AudioFileRepositoryImpl(context, mediaReader, audioDao)
     }
 
 }

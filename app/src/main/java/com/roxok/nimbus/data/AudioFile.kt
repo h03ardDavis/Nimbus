@@ -4,10 +4,12 @@ import android.graphics.Bitmap
 import android.media.AudioMetadataMap
 import android.net.Uri
 import androidx.room.Entity
+import androidx.room.Ignore
+import androidx.room.PrimaryKey
 
-@Entity
+@Entity(tableName = "metadata_table")
 data class AudioFile(
-    val id: Long,
+    @PrimaryKey val id: Long,
     val uri: Uri,
     val displayName: String,
     val artist: String,
@@ -15,9 +17,12 @@ data class AudioFile(
     val title: String,
     val albumId: Int?,
     val trackNumber: Int?,
-    var albumArt: Bitmap?,
+    val albumArtPath: String?,
     val dateAdded: Long
 ){
+    @Ignore
+    var albumArt: Bitmap? = null
+
     companion object {
         fun emptyMetadata(): AudioFile{
             return AudioFile(
@@ -29,7 +34,7 @@ data class AudioFile(
                 title = "Unknown",
                 albumId = null,
                 trackNumber = null,
-                albumArt = null,
+                albumArtPath = null,
                 dateAdded = 0L
             )
         }

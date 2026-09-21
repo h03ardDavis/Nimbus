@@ -14,7 +14,7 @@ media3CommonKtx = "1.10.1"
 media3Inspector = "1.10.1"
 navigationCommonKtx = "2.9.8"
 kotlinxSerializationJson = "1.11.0"
-roomKtx = "2.8.4"
+roomKtx = "2.8.5"
 hilt = "2.60.1"
 
 [libraries]
@@ -38,7 +38,9 @@ androidx-media3-inspector = { group = "androidx.media3", name = "media3-inspecto
 kotlinx-coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "kotlinxCoroutinesGuava" }
 androidx-navigation-common-ktx = { group = "androidx.navigation", name = "navigation-common-ktx", version.ref = "navigationCommonKtx" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "roomKtx" }
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "roomKtx" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomKtx" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 

@@ -125,7 +125,7 @@ fun MediaControl(onClick: () -> Unit, state: AudioPlayerState, onEvent: (AudioPl
                 modifier = Modifier.weight(1f)
             ) {
                 AsyncImage(
-                    model = state.selectedAudio.albumArt,
+                    model = state.selectedAudio.albumArtPath ?: state.selectedAudio.albumArt,
                     contentDescription = "${state.selectedAudio.title} album art",
                     modifier = Modifier
                         .size(50.dp)

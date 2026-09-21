@@ -40,7 +40,9 @@ android {
 
 dependencies {
     implementation(libs.androidx.navigation.common.ktx)
+    implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    kapt(libs.androidx.room.compiler)
     val media3_version = "1.10.1"
 
     implementation(platform(libs.androidx.compose.bom))

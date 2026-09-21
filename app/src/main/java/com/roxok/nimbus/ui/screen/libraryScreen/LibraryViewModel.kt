@@ -30,7 +30,7 @@ class LibraryViewModel @Inject constructor(
 
     fun loadData(){
         viewModelScope.launch {
-            audioFileRepository.fetchAudioFile()
+            audioFileRepository.getTracksFromDb()
                 .map { audioFiles ->
                     val recent = audioFiles
                         .sortedByDescending { it.dateAdded }

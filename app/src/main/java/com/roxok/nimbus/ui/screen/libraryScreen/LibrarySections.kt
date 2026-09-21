@@ -50,7 +50,7 @@ fun LibrarySection(
                 key = { it.id }
             ) {
                 AsyncImage(
-                    model = it.albumArt,
+                    model = it.albumArtPath,
                     contentDescription = "${it.title} album art",
                     modifier = Modifier
                         .clip(RoundedCornerShape(5.dp))

@@ -71,17 +71,16 @@ class MainTrackViewModel @Inject constructor(
     private fun loadMedias() {
         viewModelScope.launch {
             _state = _state.copy(isLoading = true )
-            val audios = withContext(Dispatchers.IO) {
-                prepareAudios()
+            repository.refreshTracks()
+            repository.getTracksFromDb().collect { audios ->
+                _state = _state.copy(
+                    audios = prepareAudios(audios),
+                    isLoading = false
+                )
             }
-            _state = _state.copy(
-                audios = audios,
-                isLoading = false
-            )
         }
     }
-    private suspend fun prepareAudios(): List<AudioFile> {
-        val audioList = repository.fetchAudioFile().first()
+    private fun prepareAudios(audioList: List<AudioFile>): List<AudioFile> {
         return audioList.map { audio ->
             val artist = if (audio.artist.contains("<unknown>")) {
                 "Unknown artist"
@@ -102,7 +101,9 @@ class MainTrackViewModel @Inject constructor(
                 uri = audio.uri
             )
 
-            _state = _state.copy(selectedAudio = audio.copy(albumArt = albumArt))
+            val selectedAudio = audio.copy()
+            selectedAudio.albumArt = albumArt
+            _state = _state.copy(selectedAudio = selectedAudio)
 
             _player = MediaPlayer().apply {
                 setDataSource(context, audio.uri)

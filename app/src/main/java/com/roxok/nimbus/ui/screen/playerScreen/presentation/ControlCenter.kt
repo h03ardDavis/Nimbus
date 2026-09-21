@@ -69,7 +69,7 @@ fun ControlCenter(
             verticalArrangement = Arrangement.Center
         ) {
             AsyncImage(
-                model =  state.selectedAudio.albumArt,
+                model =  state.selectedAudio.albumArtPath,
                 contentDescription = "${state.selectedAudio.title} album art",
                 modifier = Modifier
                     .size(200.dp)

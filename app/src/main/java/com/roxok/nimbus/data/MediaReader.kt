@@ -84,7 +84,7 @@ class MediaReader @Inject constructor(
                     title = cursor.getString(titleColumn),
                     albumId = cursor.getInt(albumIdColumn),
                     trackNumber = cursor.getInt(trackColumn),
-                    albumArt = getAlbumArt(context, contentUri),
+                    albumArtPath = null,
                     dateAdded = cursor.getLong(dateAddedColumn)
                 )
             }
