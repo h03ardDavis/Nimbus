@@ -38,20 +38,31 @@ class AudioFileRepositoryImpl(
         }
     }
 
-    private suspend fun getCachedAlbumArtPath(albumId: Int, uri: Uri): String? {
-        val cacheDir = File(context.cacheDir, "album_art")
-        if (!cacheDir.exists()) cacheDir.mkdirs()
-
-        val artFile = File(cacheDir, "album_$albumId.png")
-        if (artFile.exists()) return artFile.absolutePath
-
-        val bitmap = mediaReader.getAlbumArt(context, uri) ?: return null
-        return try {
-            FileOutputStream(artFile).use { out ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+    private suspend fun getCachedAlbumArtPath(albumId: Int, uri: Uri): String? = withContext(Dispatchers.IO) {
+        try {
+            val cacheDir = File(context.cacheDir, "album_art")
+            if (!cacheDir.exists() && !cacheDir.mkdirs()) {
+                return@withContext null
             }
-            artFile.absolutePath
+
+            val artFile = File(cacheDir, "album_$albumId.jpg")
+            if (artFile.exists()) return@withContext artFile.absolutePath
+
+            val bitmap = mediaReader.getAlbumArt(context, uri) ?: return@withContext null
+
+            val tempFile = File(cacheDir, "album_${albumId}_tmp.jpg")
+            tempFile.outputStream().use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)
+            }
+
+            if (tempFile.renameTo(artFile)) {
+                artFile.absolutePath
+            } else {
+                tempFile.delete()
+                null
+            }
         } catch (e: Exception) {
+            // e.printStackTrace() or Log.e("AlbumArtCache", "Failed to cache art", e)
             null
         }
     }
